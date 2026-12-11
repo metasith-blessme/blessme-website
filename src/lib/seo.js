@@ -14,7 +14,7 @@ export function canonicalFor(page, productId = null, articleId = null, lang = 't
   if (p !== '/' && !p.endsWith('/')) p += '/';
   return BASE_URL + p;
 }
-export const ORG_DESCRIPTION = 'BlessMe (Thailand) — specialty food wholesaler supplying cafés, restaurants, and dessert brands with premium popping boba. 5 curated toppings, stock in Bangkok, 12 months from manufacture unopened at room temperature.';
+export const ORG_DESCRIPTION = 'BlessMe (Thailand) — specialty food wholesaler supplying cafés, restaurants, and dessert brands with premium popping boba. 6 curated toppings, stock in Bangkok, 12 months from manufacture unopened at room temperature.';
 
 export const PAGE_META = {
   Products: {
@@ -23,7 +23,7 @@ export const PAGE_META = {
     canonical: `${BASE_URL}/`
   },
   Wholesale: { title: 'Popping Boba Wholesale Bangkok — Prices & Order | BlessMe Thailand', description: 'Toppings at 90 THB/pack; Moji Yogurt 120 THB. No minimum order. Order via LINE @blessmethailand; request free samples by email Blessme.team@gmail.com.', canonical: `${BASE_URL}/wholesale` },
-  Customers: { title: 'Our customers | BlessMe Thailand', description: 'Cafés using BlessMe toppings can send a menu photo on LINE @blessmethailand. Shopee reviews are on the shop page.', canonical: `${BASE_URL}/customers` },
+  Customers: { title: 'Our customers & wholesale stockists | BlessMe Thailand', description: 'Wholesale shops and cafés carrying BlessMe popping boba across Thailand — YOK Intertrade, Chiangmai Bakermart, GiveMe Food (Bangkok), and Anajak Bunjuphan (Phichit).', canonical: `${BASE_URL}/customers` },
   'About us': { title: 'About BlessMe Thailand — Food Wholesaler Bangkok', description: 'BlessMe (Thailand) Co., Ltd. introduces specialty food categories to the Thai B2B market. Headquartered in Bangkok, serving cafés, restaurants, and dessert brands nationwide.', canonical: `${BASE_URL}/about` },
   Blog: { title: 'Journal — Specialty Food Insights | BlessMe Thailand', description: 'Notes from the BlessMe team on specialty food sourcing, cold-chain logistics, shelf life, and how to introduce new products to the Thai market.', canonical: `${BASE_URL}/blog` },
   FAQ: { title: 'Popping Boba Wholesale FAQ | BlessMe Thailand', description: 'Answers on what popping boba is, storage, shelf life, wholesale prices, minimum orders, LINE and Shopee ordering, and drink and dessert uses.', canonical: `${BASE_URL}/faq` },
@@ -37,7 +37,7 @@ export const PAGE_META_TH = {
     canonical: BASE_URL + '/'
   },
   Wholesale: { title: 'มุกป๊อป ขายส่ง ราคาส่ง ไม่มีขั้นต่ำ | เบลสมี ไทยแลนด์', description: 'ไข่มุกป๊อปขายส่ง 90 บาท/แพ็ค โมจิโยเกิร์ต 120 บาท ไม่มีขั้นต่ำ ขอตัวอย่างฟรี สั่งทาง LINE @blessmethailand ส่งทั่วประเทศ', canonical: BASE_URL+'/wholesale' },
-  Customers: { title: 'ลูกค้าของเรา | เบลสมี', description: 'ร้านที่ใส่ท็อปปิ้งเบลสมีในเมนู ส่งรูปเมนูมาที่ LINE @blessmethailand ดูรีวิวที่ Shopee', canonical: BASE_URL+'/customers' },
+  Customers: { title: 'ลูกค้าของเราและร้านค้าส่งที่วางขาย | เบลสมี', description: 'ร้านค้าส่งและพาร์ทเนอร์ที่วางขายมุกป๊อปเบลสมีทั่วไทย เช่น หยก อินเตอร์เทรด เพื่อนครัว เชียงใหม่ GiveMe Food กรุงเทพฯ และอาณาจักร บรรจุภัณฑ์ พิจิตร', canonical: BASE_URL+'/customers' },
   'About us': { title: 'เกี่ยวกับ เบลสมี (ประเทศไทย) — ผู้นำเข้าไข่มุกป๊อปขายส่ง', description: 'เบลสมี (ประเทศไทย) จำกัด นำเข้าและสต็อกไข่มุกป๊อปและท็อปปิ้งขายส่งในกรุงเทพฯ สำหรับคาเฟ่ ร้านอาหาร และแบรนด์ขนมหวานทั่วไทย', canonical: BASE_URL+'/about' },
   Blog: { title: 'บทความมุกป๊อปและวัตถุดิบคาเฟ่ | เบลสมี ไทยแลนด์', description: 'อัปเดตเทรนด์วัตถุดิบคาเฟ่ เทคนิคการเลือกท็อปปิ้ง และเบื้องหลังการจัดหาอาหารพิเศษจากทีมงานเบลสมี', canonical: BASE_URL+'/blog' },
   FAQ: { title: 'คำถามที่พบบ่อย ไข่มุกป๊อป ขายส่ง | เบลสมี', description: 'มุกป๊อปคืออะไร เก็บอย่างไร อายุสินค้า ราคาส่ง 90–120 บาท ไม่มีขั้นต่ำ สั่ง LINE @blessmethailand หรือ Shopee ส่งทั่วไทย', canonical: BASE_URL+'/faq' },
@@ -261,14 +261,21 @@ export function buildFAQSchema(faqs) {
 // Pure: assemble the JSON-LD schema array for a route. Reused by the prerenderer.
 export function getSchemas(page, productId = null, articleId = null, lang = 'th') {
   if (page === 'NotFound') return [];
-  if (page === 'Customers') return [ORGANIZATION_SCHEMA];
+  if (page === 'Customers') {
+    const crumbs = pageCrumbs(page, lang);
+    return [ORGANIZATION_SCHEMA, buildWebPageSchema(page, canonicalFor(page, null, null, lang)), ...(crumbs.length ? [buildBreadcrumbSchema(crumbs)] : [])];
+  }
   const schemas = [ORGANIZATION_SCHEMA, ORG_SCHEMA];
   const home = { name: lang === 'th' ? 'หน้าหลัก' : 'Home', url: canonicalFor('Products', null, null, lang) };
   if (productId) {
     const product = PRODUCTS.find(p => p.id === productId);
     if (product) {
       schemas.push(buildProductSchema(product, lang));
-      schemas.push(buildBreadcrumbSchema([home, { name: productSearchName(product, lang), url: canonicalFor('Products', product.id, null, lang) }]));
+      schemas.push(buildBreadcrumbSchema([
+        home,
+        { name: lang === 'th' ? 'มุกป๊อปขายส่ง' : 'Popping boba', url: canonicalFor('Catalogue', null, null, lang) },
+        { name: productSearchName(product, lang), url: canonicalFor('Products', product.id, null, lang) },
+      ]));
     }
   } else if (articleId) {
     const article = getArticleById(articleId);

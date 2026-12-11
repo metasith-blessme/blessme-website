@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../constants/translations';
 import { HOME_FAQS_EN, HOME_FAQS_TH } from '../constants/faq';
 import { PRODUCTS } from '../constants/products';
@@ -65,19 +64,14 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
     <div className="relative w-full min-h-screen bg-[#FAF6EF] text-[#2B241E] overflow-hidden font-['Inter']">
 
       {/* Pop Sensory Notification Toast */}
-      <AnimatePresence>
-        {burstFlavor && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20, scale: 0.8 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -15, scale: 0.8 }}
-            className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#243E2C] text-[#E5C378] text-sm font-semibold shadow-2xl border border-[#C5A869]/40 flex items-center gap-2 pointer-events-none"
-          >
-            <span className="w-2.5 h-2.5 rounded-full bg-[#C5A869] animate-ping" />
-            <span>✨ {isTh ? `แตกแล้ว: ${burstFlavor}` : `Sensory Burst: ${burstFlavor}!`}</span>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      {burstFlavor && (
+        <div
+          className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#243E2C] text-[#E5C378] text-sm font-semibold shadow-2xl border border-[#C5A869]/40 flex items-center gap-2 pointer-events-none"
+        >
+          <span className="w-2.5 h-2.5 rounded-full bg-[#C5A869] animate-ping" />
+          <span>✨ {isTh ? `แตกแล้ว: ${burstFlavor}` : `Sensory Burst: ${burstFlavor}!`}</span>
+        </div>
+      )}
 
       {/* Atmospheric Japanese Zen Fluid & 3D Boba Motion Canvas */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
@@ -162,13 +156,13 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
             }} 
           />
 
-          {/* Secondary Swarm of 3D Boba */}
-          <span onClick={() => handleBobaBurst('บาร์เลย์', 'Barley')} className="bm-boba-3d bm-float-fast-3 pointer-events-auto" style={{ top: '8%', left: '32%', width: 26, height: 26, animationDelay: '-1s', background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, #FAD790 40%, #D49838 75%, #7A4B12 100%)', boxShadow: '0 6px 16px rgba(185,125,35,0.35)' }} />
-          <span onClick={() => handleBobaBurst('โอ๊ต', 'Oat')} className="bm-boba-3d bm-float-fast-4 pointer-events-auto" style={{ top: '16%', right: '28%', width: 28, height: 28, animationDelay: '-4s', background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, #FFF3DC 42%, #E3CCA2 76%, #9E7D52 100%)', boxShadow: '0 6px 16px rgba(180,150,100,0.3)' }} />
-          <span onClick={() => handleBobaBurst('ถั่วแดง', 'Red Bean')} className="bm-boba-3d bm-float-fast-1 pointer-events-auto" style={{ top: '80%', left: '22%', width: 32, height: 32, animationDelay: '-5s', background: 'radial-gradient(circle at 28% 26%, #ffffff 10%, #E57385 38%, #A3283B 74%, #540D18 100%)', boxShadow: '0 8px 18px rgba(150,30,45,0.35)' }} />
-          <span onClick={() => handleBobaBurst('มุกใส', 'Clear pearl')} className="bm-boba-3d bm-float-fast-2 pointer-events-auto" style={{ top: '84%', right: '20%', width: 30, height: 30, animationDelay: '-1.5s', background: 'radial-gradient(circle at 28% 26%, #ffffff 16%, #EAF5F8 46%, #B8DFE6 76%, #6A9EAA 100%)', boxShadow: '0 8px 18px rgba(80,135,150,0.3)' }} />
-          <span onClick={() => handleBobaBurst('โมจิโยเกิร์ต', 'Moji Yogurt')} className="bm-boba-3d bm-float-fast-3 pointer-events-auto" style={{ top: '48%', left: '4%', width: 24, height: 24, animationDelay: '-3s', background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, #FFF9E6 42%, #F5DFA0 76%, #B89035 100%)', boxShadow: '0 6px 14px rgba(210,165,60,0.3)' }} />
-          <span onClick={() => handleBobaBurst('หอมหมื่นลี้', 'Osmanthus')} className="bm-boba-3d bm-float-fast-4 pointer-events-auto" style={{ top: '54%', right: '4%', width: 28, height: 28, animationDelay: '-6s', background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, #FFE885 40%, #F5B82A 74%, #A86B08 100%)', boxShadow: '0 8px 18px rgba(240,175,20,0.35)' }} />
+          {/* Secondary Swarm of 3D Boba (desktop only to keep mobile compositing light) */}
+          <span onClick={() => handleBobaBurst('บาร์เลย์', 'Barley')} className="hidden md:block bm-boba-3d bm-float-fast-3 pointer-events-auto" style={{ top: '8%', left: '32%', width: 26, height: 26, animationDelay: '-1s', background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, #FAD790 40%, #D49838 75%, #7A4B12 100%)', boxShadow: '0 6px 16px rgba(185,125,35,0.35)' }} />
+          <span onClick={() => handleBobaBurst('โอ๊ต', 'Oat')} className="hidden md:block bm-boba-3d bm-float-fast-4 pointer-events-auto" style={{ top: '16%', right: '28%', width: 28, height: 28, animationDelay: '-4s', background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, #FFF3DC 42%, #E3CCA2 76%, #9E7D52 100%)', boxShadow: '0 6px 16px rgba(180,150,100,0.3)' }} />
+          <span onClick={() => handleBobaBurst('ถั่วแดง', 'Red Bean')} className="hidden md:block bm-boba-3d bm-float-fast-1 pointer-events-auto" style={{ top: '80%', left: '22%', width: 32, height: 32, animationDelay: '-5s', background: 'radial-gradient(circle at 28% 26%, #ffffff 10%, #E57385 38%, #A3283B 74%, #540D18 100%)', boxShadow: '0 8px 18px rgba(150,30,45,0.35)' }} />
+          <span onClick={() => handleBobaBurst('มุกใส', 'Clear pearl')} className="hidden md:block bm-boba-3d bm-float-fast-2 pointer-events-auto" style={{ top: '84%', right: '20%', width: 30, height: 30, animationDelay: '-1.5s', background: 'radial-gradient(circle at 28% 26%, #ffffff 16%, #EAF5F8 46%, #B8DFE6 76%, #6A9EAA 100%)', boxShadow: '0 8px 18px rgba(80,135,150,0.3)' }} />
+          <span onClick={() => handleBobaBurst('โมจิโยเกิร์ต', 'Moji Yogurt')} className="hidden md:block bm-boba-3d bm-float-fast-3 pointer-events-auto" style={{ top: '48%', left: '4%', width: 24, height: 24, animationDelay: '-3s', background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, #FFF9E6 42%, #F5DFA0 76%, #B89035 100%)', boxShadow: '0 6px 14px rgba(210,165,60,0.3)' }} />
+          <span onClick={() => handleBobaBurst('หอมหมื่นลี้', 'Osmanthus')} className="hidden md:block bm-boba-3d bm-float-fast-4 pointer-events-auto" style={{ top: '54%', right: '4%', width: 28, height: 28, animationDelay: '-6s', background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, #FFE885 40%, #F5B82A 74%, #A86B08 100%)', boxShadow: '0 8px 18px rgba(240,175,20,0.35)' }} />
         </div>
       </div>
 
@@ -177,15 +171,12 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
         <div className="flex flex-col items-center text-center max-w-[960px] mx-auto">
           
           {/* Eyebrow Pill */}
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
+          <div
             className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#E9EFE4] border border-[#3B6146]/20 text-[#243E2C] text-xs md:text-sm font-semibold tracking-wider uppercase mb-5"
           >
             <span className="w-2 h-2 rounded-full bg-[#3B6146] animate-pulse"></span>
             <span>{isTh ? 'ขายส่งท็อปปิ้งเครื่องดื่มและของหวาน' : 'Premium Beverage & Dessert Wholesale'}</span>
-          </motion.div>
+          </div>
 
           {/* Headline is visible in the prerendered HTML. Do not start it at opacity 0. */}
           <h1 className="font-['Fraunces'] text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#2B241E] mb-6 text-balance">
@@ -213,10 +204,7 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
           )}
 
           {/* Unit Economics Highlight Pills */}
-          <motion.div 
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
+          <div
             className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-10"
           >
             <div className="px-4 py-2 rounded-full bg-white border border-[#2B241E]/10 shadow-sm text-xs md:text-sm font-semibold text-[#2B241E] flex items-center gap-2">
@@ -231,13 +219,10 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
               <span className="w-2 h-2 rounded-full bg-[#C5A869]"></span>
               <span className="text-[#7A6E63]">{isTh ? 'ก่อนเปิด: 12 เดือนนับจากวันผลิต ที่อุณหภูมิห้อง' : 'Unopened: 12 months from manufacture · Room temperature'}</span>
             </div>
-          </motion.div>
+          </div>
 
           {/* Hero CTAs */}
-          <motion.div 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
+          <div
             className="flex flex-wrap items-center justify-center gap-4"
           >
             <button 
@@ -276,7 +261,7 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
               </svg>
               <span>{t.heroCta2} (Email)</span>
             </a>
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -341,12 +326,8 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
         {/* 3 Recipe Inspiration Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
           {signatureRecipes.map((recipe, idx) => (
-            <motion.div
+            <div
               key={idx}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: idx * 0.1 }}
               className="bg-white rounded-[24px] p-7 sm:p-8 border border-[#2B241E]/8 shadow-[0_4px_20px_rgba(43,36,30,0.04)] hover:shadow-[0_16px_36px_rgba(59,97,70,0.08)] hover:border-[#3B6146]/30 transition-all duration-300 flex flex-col justify-between"
             >
               <div>
@@ -387,7 +368,7 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
                   <strong className="text-[#2B241E] font-bold">{recipe.suggestedPrice}</strong>
                 </div>
               </div>
-            </motion.div>
+            </div>
           ))}
         </div>
 

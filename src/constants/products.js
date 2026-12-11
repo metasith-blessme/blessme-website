@@ -65,3 +65,8 @@ export function productHeading(product, lang = 'en') {
   if (product.id === 'cheese') return 'มุกป๊อปโมจิโยเกิร์ต ขายส่ง';
   return `${productSearchName(product, lang)} ขายส่ง`;
 }
+
+export function productImgSrcSet(product) {
+  const base = product.img.replace(/\.webp$/, '');
+  return `${base}-360.webp 360w, ${base}-640.webp 640w, ${product.img} 1254w`;
+}

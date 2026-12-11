@@ -24,8 +24,8 @@ const PUBLIC_DIR = path.resolve(__dirname, '../public');
 const BASE_URL = 'https://blessmethailand.com';
 const LANGS = ['th', 'en'];
 
-// URL move date. Article publish dates stay in JSON-LD; every sitemap URL is new or re-homed today.
-const LASTMOD = '2026-10-26';
+// Last significant site-wide content/SEO update date. Article publish dates stay in JSON-LD.
+const LASTMOD = '2026-12-11';
 const routes = [
   { page: 'Products', priority: '1.0', changefreq: 'weekly' },
   { page: 'Catalogue', priority: '0.9', changefreq: 'weekly' },

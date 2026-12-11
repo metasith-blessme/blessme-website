@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { PRODUCTS, productSearchName } from '../constants/products';
+import { PRODUCTS, productSearchName, productImgSrcSet } from '../constants/products';
 import { buildPath, handleLinkClick } from '../lib/routing';
 
 const COPY = {
@@ -80,12 +80,12 @@ export default function HeroShowroom({ lang, onOpen }) {
               >
                 <span className="bm-showroom-photo">
                   <picture>
-                    <source srcSet={product.img} type="image/webp" />
+                    <source srcSet={productImgSrcSet(product)} sizes="(max-width: 768px) 160px, 220px" type="image/webp" />
                     <img
                       src={product.imgFallback}
                       alt={name}
-                      width="1000"
-                      height="1000"
+                      width="360"
+                      height="360"
                       loading="lazy"
                       decoding="async"
                       fetchpriority="low"

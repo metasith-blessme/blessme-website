@@ -1,5 +1,5 @@
 import React from 'react';
-import { PRODUCTS, productSearchName } from '../constants/products';
+import { PRODUCTS, productSearchName, productImgSrcSet } from '../constants/products';
 import { HUB_FAQS_EN, HUB_FAQS_TH } from '../constants/faq';
 import { SHOPEE_URL } from '../lib/analytics';
 import { buildPath } from '../lib/routing';
@@ -119,7 +119,10 @@ export default function ProductHubPage({ lang }) {
           {PRODUCTS.map(product => (
             <a key={product.id} href={buildPath({ page: 'Products', productId: product.id, lang })}
               className="bg-white/70 border border-[#EAE2D5] rounded-xl overflow-hidden hover:border-[#4E7C59] transition-colors">
-              <img src={product.img} alt={productSearchName(product, lang)} width="640" height="420" className="w-full aspect-[3/2] object-cover" />
+              <picture>
+                <source srcSet={productImgSrcSet(product)} sizes="(max-width: 768px) 220px, 340px" type="image/webp" />
+                <img src={product.imgFallback} alt={productSearchName(product, lang)} width="640" height="420" loading="lazy" decoding="async" className="w-full aspect-[3/2] object-cover" />
+              </picture>
               <div className="px-5 py-4">
                 <div className="font-['Fraunces'] text-lg font-semibold">{productSearchName(product, lang)}</div>
                 <div className="text-sm font-semibold text-[#3B6146] mt-2">{product.price} {prefix}</div>

@@ -1,5 +1,4 @@
 import React, { useState, useEffect } from 'react';
-import { MotionConfig } from 'framer-motion';
 import './styles/index.css';
 import { initWebVitals } from './lib/web-vitals';
 import { initContactTracking } from './lib/analytics';
@@ -109,7 +108,6 @@ function App({ ssrPath, articleBody }) {
   };
 
   return (
-    <MotionConfig reducedMotion="user">
     <div className="relative min-h-screen">
       <a href="#main-content" className="bm-skip-link">Skip to content</a>
       <Navbar page={page} setPage={goToPage} lang={lang} setLang={switchLang} />
@@ -149,7 +147,6 @@ function App({ ssrPath, articleBody }) {
         </svg>
       </a>
     </div>
-    </MotionConfig>
   );
 }
 

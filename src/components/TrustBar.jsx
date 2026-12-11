@@ -1,5 +1,4 @@
 import React from 'react';
-import { motion } from 'framer-motion';
 import RoiCalculator from './RoiCalculator';
 import { T } from '../constants/translations';
 
@@ -83,12 +82,8 @@ export default function TrustBar({ lang }) {
       {/* 4 Advantage Cards */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
         {cards.map((card, i) => (
-          <motion.div 
+          <div
             key={i}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: i * 0.1 }}
             className="bg-white rounded-[24px] p-7 sm:p-8 border border-[#2B241E]/8 shadow-[0_4px_20px_rgba(43,36,30,0.03)] hover:shadow-[0_16px_36px_rgba(59,97,70,0.08)] hover:border-[#3B6146]/30 transition-all duration-300 flex flex-col justify-between"
           >
             <div>
@@ -107,7 +102,7 @@ export default function TrustBar({ lang }) {
                 {card.desc}
               </p>
             </div>
-          </motion.div>
+          </div>
         ))}
       </div>
 

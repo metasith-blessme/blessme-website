@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { T } from '../constants/translations';
-import { productSearchName, productHeading } from '../constants/products';
+import { productSearchName, productHeading, productImgSrcSet } from '../constants/products';
 import { ARTICLES } from '../content/blog';
 import { buildPath, handleLinkClick } from '../lib/routing';
 
@@ -38,8 +38,8 @@ export default function ProductDetail({ product, onClose, lang }) {
       <div className="bm-modal">
         <div className="bm-modal-img">
           <picture>
-            <source srcSet={product.img} type="image/webp" />
-            <img src={product.imgFallback} alt={productSearchName(product, lang)} width="600" height="400" style={{aspectRatio:'3/2'}} />
+            <source srcSet={productImgSrcSet(product)} sizes="(max-width: 768px) 340px, 600px" type="image/webp" />
+            <img src={product.imgFallback} alt={productSearchName(product, lang)} width="600" height="400" decoding="async" style={{aspectRatio:'3/2'}} />
           </picture>
         </div>
         <div className="bm-modal-body">

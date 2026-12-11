@@ -828,13 +828,12 @@ body{
 /* ---- Mobile Performance & Touch Smoothness Optimization ---- */
 @media (max-width: 768px) {
   .bm-boba-3d {
-    transform: translateZ(0);
-    -webkit-backface-visibility: hidden;
-    backface-visibility: hidden;
+    will-change: auto;
     max-width: 38px !important;
     max-height: 38px !important;
   }
   .bm-mesh-drift {
-    filter: blur(75px);
+    animation: none;
+    filter: blur(48px);
   }
 }

@@ -1,5 +1,4 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { T } from '../constants/translations';
 import { buildPath } from '../lib/routing';
 import SocialLinks from './SocialLinks';
@@ -45,10 +44,9 @@ export default function Navbar({ page, setPage, lang, setLang }) {
                   aria-current={isActive ? 'page' : undefined}
                 >
                   {isActive && (
-                    <motion.div 
-                      layoutId="nav-indicator"
+                    <span
                       className="absolute inset-0 bg-white rounded-full shadow-sm z-0"
-                      transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+                      aria-hidden="true"
                     />
                   )}
                   <span className="relative z-10">{l}</span>
@@ -80,12 +78,13 @@ export default function Navbar({ page, setPage, lang, setLang }) {
               <SocialLinks />
             </div>
             
-            <button 
+            <a
+              href={buildPath({ page: 'Wholesale', lang })}
               className="hidden md:inline-flex whitespace-nowrap items-center justify-center px-6 py-2.5 bg-[#4E7C59] text-white font-semibold text-sm tracking-wide rounded-full hover:bg-[#3B6146] transition-colors shadow-[0_4px_14px_rgba(59,97,70,0.25)] hover:shadow-[0_6px_20px_rgba(59,97,70,0.35)]"
-              onClick={() => navigate('Wholesale')}
+              onClick={(e) => navigate('Wholesale', e)}
             >
               {t.wholesale}
-            </button>
+            </a>
             
             {/* Hamburger */}
             <button 
@@ -103,16 +102,11 @@ export default function Navbar({ page, setPage, lang, setLang }) {
       </header>
 
       {/* Mobile Menu */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div 
-            initial={{ opacity: 0, y: -20 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -20 }}
-            transition={{ duration: 0.3 }}
-            className="fixed inset-0 z-40 bg-[#FAF6EF]/98 backdrop-blur-3xl pt-28 px-6 pb-10 flex flex-col justify-between overflow-y-auto"
-            role="dialog" aria-modal="true" aria-label="Mobile navigation"
-          >
+      {menuOpen && (
+        <div
+          className="fixed inset-0 z-40 bg-[#FAF6EF]/98 backdrop-blur-3xl pt-28 px-6 pb-10 flex flex-col justify-between overflow-y-auto"
+          role="dialog" aria-modal="true" aria-label="Mobile navigation"
+        >
             <div className="flex flex-col gap-5">
               {t.nav.map((l, i) => {
                 const key = NAV_KEYS[i];
@@ -167,16 +161,16 @@ export default function Navbar({ page, setPage, lang, setLang }) {
                 </a>
               </div>
 
-              <button 
-                className="w-full py-4 bg-[#4E7C59] text-white font-semibold text-sm tracking-wide rounded-full shadow-[0_4px_16px_rgba(59,97,70,0.25)] mt-2"
-                onClick={() => navigate('Wholesale')}
+              <a
+                href={buildPath({ page: 'Wholesale', lang })}
+                className="w-full py-4 bg-[#4E7C59] text-white font-semibold text-sm tracking-wide rounded-full shadow-[0_4px_16px_rgba(59,97,70,0.25)] mt-2 text-center block"
+                onClick={(e) => navigate('Wholesale', e)}
               >
                 {t.wholesale}
-              </button>
+              </a>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+        </div>
+      )}
     </>
   );
 }

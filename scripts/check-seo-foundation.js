@@ -21,7 +21,7 @@ try {
   assert(!urls.some(url => new URL(url).pathname.startsWith('/th')));
   const lastmods = [...fs.readFileSync(path.join(root, 'dist/sitemap.xml'), 'utf8').matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map(m => m[1]);
   assert.equal(lastmods.length, urls.length);
-  assert(lastmods.every(date => date === '2026-10-26'), 'sitemap lastmod is the URL move date');
+  assert(lastmods.every(date => date === '2026-12-11'), 'sitemap lastmod matches the latest release date');
   let productPages = 0;
   for (const url of urls) {
     const pathname = new URL(url).pathname;
@@ -170,7 +170,7 @@ try {
   assert(urls.includes('https://blessmethailand.com/customers/'));
   assert(urls.includes('https://blessmethailand.com/en/customers/'));
   const customerSchema = JSON.parse(pageHtml('/customers/').match(/<script type="application\/ld\+json" id="bm-schema">([\s\S]*?)<\/script>/)[1]);
-  assert.deepEqual(customerSchema.map(schema => schema['@type']), ['Organization']);
+  assert.deepEqual(customerSchema.map(schema => schema['@type']), ['Organization', 'WebPage', 'BreadcrumbList']);
   assert.doesNotMatch(JSON.stringify(customerSchema), /"@type":"Review"|"@type":"AggregateRating"/);
   const redirectText = fs.readFileSync(path.join(root, 'public/_redirects'), 'utf8');
   for (const [from, to] of [
