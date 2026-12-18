@@ -19,19 +19,19 @@ export default function Navbar({ page, setPage, lang, setLang }) {
 
   return (
     <>
-      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-white/70 border-b border-[#2B241E]/5 transition-all duration-300">
-        <nav className="max-w-7xl mx-auto px-6 lg:px-12 h-24 flex items-center justify-between" role="navigation" aria-label="Main navigation">
+      <header className="sticky top-0 z-50 w-full backdrop-blur-xl bg-[#FAF6EF]/85 border-b border-[#2B241E]/8 transition-all duration-300">
+        <nav className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-12 h-[76px] flex items-center justify-between gap-4" role="navigation" aria-label="Main navigation">
           
           {/* Brand */}
-          <a className="flex items-center gap-3 cursor-pointer select-none" href={buildPath({ page: 'Products', lang })} aria-label="BlessMe — go to homepage" onClick={(e) => navigate('Products', e)}>
+          <a className="flex items-center gap-3 cursor-pointer select-none shrink-0" href={buildPath({ page: 'Products', lang })} aria-label="BlessMe — go to homepage" onClick={(e) => navigate('Products', e)}>
             <picture>
               <source srcSet="/assets/logo-full.webp" type="image/webp" />
-              <img src="/assets/logo-full.png" alt="BlessMe Thailand" className="h-[72px] md:h-20 w-auto object-contain drop-shadow-sm" width="256" height="256" />
+              <img src="/assets/logo-full.png" alt="BlessMe Thailand" className="h-[58px] md:h-[64px] w-auto object-contain" width="256" height="256" />
             </picture>
           </a>
           
           {/* Desktop Links */}
-          <div className="hidden lg:flex items-center gap-2 bg-white/70 p-1.5 rounded-full border border-[#EAE2D5]">
+          <div className="hidden lg:flex items-center gap-1">
             {t.nav.map((l, i) => {
               const key = NAV_KEYS[i];
               const isActive = page === key;
@@ -39,48 +39,36 @@ export default function Navbar({ page, setPage, lang, setLang }) {
                 <a
                   key={key}
                   href={buildPath({ page: key, lang })}
-                  className={`relative px-3 min-[1100px]:px-3.5 py-2.5 rounded-full text-sm font-semibold tracking-wide transition-colors ${isActive ? 'text-[#3B6146]' : 'text-[#2B241E]/60 hover:text-[#2B241E]'}`}
+                  className={`relative px-4 py-2 rounded-full text-[14.5px] font-medium tracking-wide transition-colors ${isActive ? 'text-[#243E2C] font-semibold bg-[#243E2C]/8' : 'text-[#2B241E]/70 hover:text-[#2B241E] hover:bg-[#2B241E]/4'}`}
                   onClick={(e) => navigate(key, e)}
                   aria-current={isActive ? 'page' : undefined}
                 >
-                  {isActive && (
-                    <span
-                      className="absolute inset-0 bg-white rounded-full shadow-sm z-0"
-                      aria-hidden="true"
-                    />
-                  )}
-                  <span className="relative z-10">{l}</span>
+                  {l}
                 </a>
               );
             })}
           </div>
           
-          {/* Right Actions */}
-          <div className="flex items-center gap-6">
-            <span className="hidden xl:block whitespace-nowrap font-mono text-sm tracking-widest text-[#2B241E]/80 font-semibold">+66 (0) 82-896-5199</span>
-            
-            <div className="hidden md:flex bg-[#F1EADF] p-1 rounded-lg" role="group" aria-label="Language">
+          {/* Right Actions — clean & uncluttered */}
+          <div className="flex items-center gap-3 sm:gap-4 shrink-0">
+            <div className="hidden md:flex bg-[#EFE8DC] p-1 rounded-full border border-[#2B241E]/6" role="group" aria-label="Language">
               <button 
-                className={`px-3 py-1 text-xs font-bold font-mono rounded-md transition-colors ${lang==='en' ? 'bg-white shadow-sm text-[#2B241E]' : 'text-[#2B241E]/50 hover:text-[#2B241E]'}`}
+                className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${lang==='en' ? 'bg-white shadow-xs text-[#2B241E]' : 'text-[#2B241E]/55 hover:text-[#2B241E]'}`}
                 onClick={() => setLang('en')} aria-pressed={lang==='en'}
               >
                 EN
               </button>
               <button 
-                className={`px-3 py-1 text-xs font-bold font-mono rounded-md transition-colors ${lang==='th' ? 'bg-white shadow-sm text-[#2B241E]' : 'text-[#2B241E]/50 hover:text-[#2B241E]'}`}
+                className={`px-3 py-1 text-xs font-semibold rounded-full transition-colors ${lang==='th' ? 'bg-white shadow-xs text-[#2B241E]' : 'text-[#2B241E]/55 hover:text-[#2B241E]'}`}
                 onClick={() => setLang('th')} aria-pressed={lang==='th'}
               >
                 TH
               </button>
             </div>
-
-            <div className="hidden lg:flex -mx-3">
-              <SocialLinks />
-            </div>
             
             <a
               href={buildPath({ page: 'Wholesale', lang })}
-              className="hidden md:inline-flex whitespace-nowrap items-center justify-center px-6 py-2.5 bg-[#4E7C59] text-white font-semibold text-sm tracking-wide rounded-full hover:bg-[#3B6146] transition-colors shadow-[0_4px_14px_rgba(59,97,70,0.25)] hover:shadow-[0_6px_20px_rgba(59,97,70,0.35)]"
+              className="hidden md:inline-flex whitespace-nowrap items-center justify-center px-5 py-2.5 bg-[#243E2C] text-[#FAF6EF] font-medium text-sm tracking-wide rounded-full hover:bg-[#3B6146] transition-colors shadow-[0_4px_14px_rgba(36,62,44,0.18)]"
               onClick={(e) => navigate('Wholesale', e)}
             >
               {t.wholesale}

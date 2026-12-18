@@ -5,150 +5,130 @@ import { T } from '../constants/translations';
 export default function TrustBar({ lang }) {
   const isTh = lang === 'th';
 
-  const cards = [
+  const pillars = [
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#3B6146]">
-          <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
-        </svg>
-      ),
-      title: isTh ? 'ต้นทุนต่อแก้วประมาณ 4.50–6.00 บาท' : 'High Profit Margin (~4.50–6.00฿ / Serving)',
-      desc: isTh 
-        ? 'แพ็คเดียวตักได้ประมาณ 20 แก้ว (แก้วละ 15 กรัม) ต้นทุนแก้วละ 4.50 บาท โมจิโยเกิร์ต 6 บาท ตั้งราคาท็อปปิ้งเพิ่ม 20 บาทก็เหลือกำไรแล้ว'
+      figure: '4.50฿',
+      unit: isTh ? 'ต้นทุนเฉลี่ย / แก้ว' : 'avg cost / serving',
+      title: isTh ? 'ต้นทุนชัด กำไรต่อแก้วสูง' : 'Clear, High-Margin Unit Economics',
+      desc: isTh
+        ? 'แพ็คเดียวตักได้ประมาณ 20 แก้ว (แก้วละ 15 กรัม) ต้นทุน 4.50 บาท โมจิโยเกิร์ต 6 บาท ตั้งราคาบวกเพิ่ม 20–35 บาทสบาย ๆ'
         : 'Each pack has 300g drained weight. At 15g per portion it yields 20 servings: 4.50 THB for a 90 THB pack or 6.00 THB for Moji Yogurt, before other expenses.',
-      tag: isTh ? 'คิดต้นทุน' : 'High Margin'
     },
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#3B6146]">
-          <circle cx="12" cy="12" r="10"/>
-          <polyline points="12 6 12 12 16 14"/>
-        </svg>
-      ),
-      title: isTh ? 'ไม่ต้องต้ม ตักใส่แก้วได้เลย' : 'Scoop & Serve (Zero Kitchen Prep)',
-      desc: isTh 
-        ? `ไม่ต้องตั้งหม้อ ไม่ต้องเฝ้า หน้าร้านยุ่งแค่ไหนก็ทันคิว ${T.th.storageUnopened} ${T.th.storageOpened}`
+      figure: '0',
+      unit: isTh ? 'นาทีต้ม · ตักเสิร์ฟทันที' : 'min boil · scoop & serve',
+      title: isTh ? 'ไม่ต้องต้ม ไม่ต้องเฝ้าหม้อ' : 'Zero Kitchen Prep',
+      desc: isTh
+        ? `หน้าร้านยุ่งแค่ไหนก็ทันคิว แค่ฉีกซองตักใส่แก้วได้เลย ${T.th.storageUnopened} ${T.th.storageOpened}`
         : `No boiling required. ${T.en.storageUnopened} ${T.en.storageOpened}`,
-      tag: isTh ? 'พร้อมใช้' : 'Zero Prep'
     },
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#3B6146]">
-          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-        </svg>
-      ),
-      title: isTh ? 'วีแกนเกือบทุกรส' : 'Vegan Options',
-      desc: isTh 
-        ? 'ทุกรสเป็นวีแกน ยกเว้นโมจิโยเกิร์ต ขายลูกค้าทานมังสวิรัติได้ ใครแพ้อาหารดูส่วนผสมบนฉลากก่อนนะ'
+      figure: '5/6',
+      unit: isTh ? 'รสชาติเป็นวีแกน' : 'flavors are vegan',
+      title: isTh ? 'ขายลูกค้าสายสุขภาพได้ง่าย' : 'Plant-Forward Menu Friendly',
+      desc: isTh
+        ? 'ทุกรสเป็นวีแกน ยกเว้นโมจิโยเกิร์ต เหมาะกับเมนูสายนมโอ๊ต ชาผลไม้ และกาแฟสเปเชียลตี้ ใครแพ้อาหารดูส่วนผสมบนฉลากก่อนนะ'
         : 'All toppings except Moji Yogurt are vegan. Check individual labels for ingredients and allergens.',
-      tag: isTh ? 'วีแกน' : 'Vegan'
     },
     {
-      icon: (
-        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="text-[#3B6146]">
-          <rect x="1" y="3" width="15" height="13"/>
-          <polygon points="16 8 20 8 23 11 23 16 16 16 8"/>
-          <circle cx="5.5" cy="18.5" r="2.5"/>
-          <circle cx="18.5" cy="18.5" r="2.5"/>
-        </svg>
-      ),
-      title: isTh ? 'ของพร้อมส่งจากกรุงเทพฯ' : 'Bangkok Warehouse & Nationwide Delivery',
-      desc: isTh 
-        ? 'ส่งได้ทุกจังหวัด แพ็คเดียวก็ส่ง ร้านลองขายสักอาทิตย์ก่อนค่อยสั่งเพิ่มได้' 
+      figure: isTh ? '1 แพ็ค' : '1 Pack',
+      unit: isTh ? 'ก็สั่งได้ · ส่งจากกทม.' : 'no minimum · Bangkok stock',
+      title: isTh ? 'สต็อกพร้อมส่งในกรุงเทพฯ' : 'Ready Stock, Nationwide Delivery',
+      desc: isTh
+        ? 'ส่งได้ทุกจังหวัดทั่วไทย แพ็คเดียวก็ส่ง ร้านลองลงเมนูสักอาทิตย์ก่อนค่อยสั่งยกลังได้'
         : 'Central stock maintained year-round in Bangkok with fast dispatch across Thailand. No minimum order.',
-      tag: isTh ? 'ส่งทั่วไทย' : 'Fast Dispatch'
-    }
+    },
   ];
 
   return (
-    <section className="relative z-10 max-w-[1360px] mx-auto px-6 py-20 lg:px-12 border-t border-[#2B241E]/8">
-      
-      {/* Header */}
-      <div className="max-w-[780px] mb-14">
-        <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] uppercase text-[#3B6146] mb-3">
-          <span className="w-5 h-px bg-[#3B6146]"></span>
-          <span>{isTh ? 'สำหรับร้าน' : 'B2B Wholesale Advantage'}</span>
-        </div>
-        <h2 className="font-['Fraunces'] text-3xl sm:text-4xl md:text-5xl font-semibold text-[#2B241E] tracking-tight mb-4">
-          {isTh ? 'ทำไมร้านเลือกเบลสมี' : 'Why Leading Beverage & Dessert Brands Partner with BlessMe'}
-        </h2>
-        <p className="text-base sm:text-lg text-[#5C5248] leading-relaxed">
-          {isTh 
-            ? 'เราทำร้านเครื่องดื่มเองเหมือนกัน เลยเลือกแต่ของที่ใช้ง่าย ต้นทุนชัด และส่งได้ไว'
-            : 'Formulated to elevate drink margins, simplify kitchen operations, and help your brand introduce viral, one-of-a-kind toppings.'}
-        </p>
-      </div>
-
-      {/* 4 Advantage Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-12">
-        {cards.map((card, i) => (
-          <div
-            key={i}
-            className="bg-white rounded-[24px] p-7 sm:p-8 border border-[#2B241E]/8 shadow-[0_4px_20px_rgba(43,36,30,0.03)] hover:shadow-[0_16px_36px_rgba(59,97,70,0.08)] hover:border-[#3B6146]/30 transition-all duration-300 flex flex-col justify-between"
-          >
-            <div>
-              <div className="flex items-center justify-between mb-5">
-                <div className="w-12 h-12 rounded-2xl bg-[#E9EFE4] flex items-center justify-center">
-                  {card.icon}
-                </div>
-                <span className="text-[11px] font-bold text-[#8C6A2E] bg-[#F8F4EA] px-3 py-1 rounded-full border border-[#C5A869]/30 uppercase tracking-wider">
-                  {card.tag}
-                </span>
+    <>
+      {/* Full-width Editorial Dark Forest-Green Contrast Band (breaks white-on-cream monotony) */}
+      <section className="relative z-10 w-full bg-[#1E3526] text-[#FAF6EF] py-20 lg:py-24 my-4">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
+          <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-14 pb-10 border-b border-white/12">
+            <div className="max-w-[700px]">
+              <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#D8B872] mb-3">
+                <span className="w-5 h-px bg-[#D8B872]" />
+                <span>{isTh ? 'ออกแบบมาเพื่อหน้าร้านจริง' : 'B2B Wholesale Advantage'}</span>
               </div>
-              <h3 className="font-['Fraunces'] text-2xl font-semibold text-[#2B241E] mb-3">
-                {card.title}
-              </h3>
-              <p className="text-[15px] text-[#5C5248] leading-relaxed font-normal">
-                {card.desc}
-              </p>
+              <h2 className="font-['Fraunces'] text-3xl sm:text-4xl md:text-5xl font-semibold text-white tracking-tight leading-tight">
+                {isTh ? 'ทำไมร้านเครื่องดื่มถึงเลือกเบลสมี' : 'Why Leading Beverage & Dessert Brands Partner with BlessMe'}
+              </h2>
             </div>
+            <p className="text-base text-white/75 max-w-[400px] leading-relaxed lg:text-right">
+              {isTh
+                ? 'เราทำร้านเครื่องดื่มเองเหมือนกัน เลยคัดเฉพาะท็อปปิ้งที่ตักง่าย ต้นทุนชัด และส่งได้ไวจากกรุงเทพฯ'
+                : 'Formulated to elevate drink margins, simplify kitchen operations, and help your brand introduce memorable, one-of-a-kind toppings.'}
+            </p>
           </div>
-        ))}
-      </div>
 
-      {/* Interactive B2B Profit Margin ROI Calculator */}
-      <RoiCalculator lang={lang} />
-
-      {/* Tasting Sample Kit Callout Banner */}
-      <div className="rounded-[32px] bg-gradient-to-r from-[#243E2C] via-[#2E4F38] to-[#1E3324] p-8 sm:p-12 text-white flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8 shadow-[0_20px_50px_rgba(43,36,30,0.16)]">
-        <div className="max-w-[620px]">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur text-[#E9EFE4] text-xs font-bold tracking-wider uppercase mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#C5A869]"></span>
-            <span>{isTh ? 'ตัวอย่างฟรี' : 'Tasting Sample Kit for Cafés'}</span>
+          {/* 4 Big-Number Editorial Pillars */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 lg:gap-10">
+            {pillars.map((item, i) => (
+              <div
+                key={i}
+                className="flex flex-col pt-6 border-t border-white/15 lg:border-t-0 lg:border-l lg:border-white/12 lg:pl-7 first:border-0 first:pt-0 lg:first:pl-0"
+              >
+                <div className="font-['Fraunces'] text-4xl sm:text-5xl font-semibold text-[#E5C378] tracking-tight leading-none tabular-nums">
+                  {item.figure}
+                </div>
+                <div className="text-xs font-semibold uppercase tracking-wider text-white/60 mt-2 mb-5">
+                  {item.unit}
+                </div>
+                <h3 className="text-lg font-semibold text-white mb-2.5 leading-snug">
+                  {item.title}
+                </h3>
+                <p className="text-[14.5px] text-white/72 leading-relaxed">
+                  {item.desc}
+                </p>
+              </div>
+            ))}
           </div>
-          <h3 className="font-['Fraunces'] text-2xl sm:text-3xl md:text-4xl font-semibold text-white mb-3">
-            {isTh ? 'ชิมก่อน ค่อยใส่เมนู' : 'Request Free Samples by Email for Your Menu'}
-          </h3>
-          <p className="text-sm sm:text-base text-white/80 leading-relaxed">
-            {isTh 
-              ? 'ขอตัวอย่างฟรีได้ทางอีเมล เราส่งไปให้ถึงร้าน ลองชงกับเมนูจริงก่อนตัดสินใจ'
-              : 'Taste, evaluate texture, and develop signature pairings with your baristas before ordering bulk batches.'}
-          </p>
         </div>
+      </section>
 
-        <div className="flex flex-wrap items-center gap-4 flex-shrink-0">
-          <a 
-            href="https://line.me/R/ti/p/@blessmethailand" 
-            target="_blank" 
-            rel="noopener noreferrer"
-            className="px-8 py-4 bg-[#06c755] text-white font-bold text-sm rounded-full shadow-lg hover:bg-[#05b34c] transition-all hover:scale-102 flex items-center gap-2"
-          >
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.32 2.15 6.22 5.38 7.68-.24.88-.86 3.19-.99 3.69 0 0-.05.21.11.31.16.1.33.02.33.02.44-.06 5.1-3.34 5.86-3.88.44.06.87.09 1.31.09 5.52 0 10-3.92 10-8.75S17.52 2 12 2z"/>
-            </svg>
-            <span>{isTh ? 'ทัก LINE สั่งของ' : 'Order enquiries via LINE'}</span>
-          </a>
+      {/* ROI Calculator & Sample Kit Section */}
+      <section className="relative z-10 max-w-[1360px] mx-auto px-6 py-16 lg:px-12">
+        <RoiCalculator lang={lang} />
 
-          <a 
-            href="mailto:Blessme.team@gmail.com?subject=Wholesale%20Sample%20Kit%20Request"
-            data-contact-intent="sample"
-            className="px-8 py-4 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-semibold text-sm rounded-full transition-all flex items-center gap-2"
-          >
-            <span>{isTh ? 'ขอตัวอย่างทางอีเมล' : 'Request free samples by email'}</span>
-          </a>
+        {/* Tasting Sample Kit Callout Banner */}
+        <div className="rounded-[28px] bg-[#EFE8DC] border border-[#2B241E]/10 p-8 sm:p-12 text-[#2B241E] flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+          <div className="max-w-[600px]">
+            <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.14em] uppercase text-[#3B6146] mb-3">
+              <span className="w-4 h-px bg-[#3B6146]" />
+              <span>{isTh ? 'ตัวอย่างฟรีสำหรับร้าน' : 'Tasting Sample Kit for Cafés'}</span>
+            </div>
+            <h3 className="font-['Fraunces'] text-2xl sm:text-3xl md:text-4xl font-semibold text-[#2B241E] mb-3 leading-tight">
+              {isTh ? 'ชิมก่อน ค่อยลงเมนูจริง' : 'Request Free Samples by Email for Your Menu'}
+            </h3>
+            <p className="text-sm sm:text-base text-[#5C5248] leading-relaxed">
+              {isTh
+                ? 'ขอตัวอย่างฟรีได้ทางอีเมล เราส่งไปให้ถึงร้าน ลองชงกับเมนูจริงก่อนตัดสินใจสั่งขายส่ง'
+                : 'Taste, evaluate texture, and develop signature pairings with your baristas before ordering bulk batches.'}
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <a
+              href="https://line.me/R/ti/p/@blessmethailand"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-7 py-3.5 bg-[#243E2C] text-white font-semibold text-sm rounded-full shadow-sm hover:bg-[#3B6146] transition-colors flex items-center gap-2.5"
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-[#06c755]" aria-hidden="true" />
+              <span>{isTh ? 'ทัก LINE สั่งของ' : 'Order enquiries via LINE'}</span>
+            </a>
+
+            <a
+              href="mailto:Blessme.team@gmail.com?subject=Wholesale%20Sample%20Kit%20Request"
+              data-contact-intent="sample"
+              className="px-7 py-3.5 bg-white hover:bg-[#FAF6EF] border border-[#2B241E]/15 text-[#2B241E] font-semibold text-sm rounded-full transition-colors flex items-center gap-2"
+            >
+              <span>{isTh ? 'ขอตัวอย่างทางอีเมล' : 'Request free samples by email'}</span>
+            </a>
+          </div>
         </div>
-      </div>
-
-    </section>
+      </section>
+    </>
   );
 }

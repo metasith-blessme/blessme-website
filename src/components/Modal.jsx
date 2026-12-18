@@ -4,13 +4,18 @@ import { productSearchName, productHeading, productImgSrcSet } from '../constant
 import { ARTICLES } from '../content/blog';
 import { buildPath, handleLinkClick } from '../lib/routing';
 
+function stripLeadingEmoji(text) {
+  return String(text || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+}
+
 export default function ProductDetail({ product, onClose, lang }) {
   const [qty, setQty] = useState(12);
   const titleRef = useRef(null);
   const t = T[lang];
-  const displayNote = lang === 'th' ? product.noteTh : product.note;
-  const displayFlavor = lang === 'th' && product.flavorTh ? product.flavorTh : product.flavor;
-  const displayTag = lang === 'th' ? 'ขายส่ง' : product.tag;
+  const isTh = lang === 'th';
+  const displayNote = isTh ? product.noteTh : product.note;
+  const displayFlavor = isTh && product.flavorTh ? product.flavorTh : product.flavor;
+  const displayTag = isTh ? 'ขายส่ง' : product.tag;
   const articles = ARTICLES.filter(article => product.articleIds?.includes(article.id));
 
   useEffect(() => {
@@ -28,116 +33,193 @@ export default function ProductDetail({ product, onClose, lang }) {
   const lineHref = `https://line.me/R/ti/p/@blessmethailand`;
 
   return (
-    <section className="bm-product-page" aria-labelledby="product-title">
-      <a className="bm-back-link" href={buildPath({ page: 'Products', lang })} onClick={(e) => handleLinkClick(e, onClose)}>
-        {lang === 'th' ? '← สินค้าทั้งหมด' : '← All products'}
-      </a>
-      <a className="bm-back-link" href={buildPath({ page: 'Catalogue', lang })}>
-        {lang === 'th' ? 'มุกป๊อป ขายส่ง' : 'Popping boba range'}
-      </a>
-      <div className="bm-modal">
-        <div className="bm-modal-img">
-          <picture>
-            <source srcSet={productImgSrcSet(product)} sizes="(max-width: 768px) 340px, 600px" type="image/webp" />
-            <img src={product.imgFallback} alt={productSearchName(product, lang)} width="600" height="400" decoding="async" style={{aspectRatio:'3/2'}} />
-          </picture>
+    <section className="max-w-[1160px] mx-auto px-5 sm:px-8 pt-8 pb-20" aria-labelledby="product-title">
+      {/* Clean separated navigation links */}
+      <nav aria-label="Product navigation" className="flex flex-wrap items-center gap-3 text-sm mb-6">
+        <a
+          className="font-medium text-[#243E2C] hover:text-[#3B6146] transition-colors"
+          href={buildPath({ page: 'Products', lang })}
+          onClick={(e) => handleLinkClick(e, onClose)}
+        >
+          {isTh ? '← สินค้าทั้งหมด' : '← All products'}
+        </a>
+        <span className="text-[#2B241E]/25" aria-hidden="true">/</span>
+        <a
+          className="text-[#6E6257] hover:text-[#243E2C] underline underline-offset-4 transition-colors"
+          href={buildPath({ page: 'Catalogue', lang })}
+        >
+          {isTh ? 'มุกป๊อป ขายส่ง' : 'Popping boba range'}
+        </a>
+      </nav>
+
+      <div className="bg-white rounded-[28px] border border-[#2B241E]/8 shadow-[0_12px_44px_rgba(43,36,30,0.06)] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+        {/* Full-bleed 1:1 Studio Product Photo */}
+        <div className="lg:col-span-5 bg-[#EDE4D5] relative">
+          <div className="aspect-square lg:sticky lg:top-24 w-full overflow-hidden">
+            <picture className="block w-full h-full">
+              <source srcSet={productImgSrcSet(product)} sizes="(max-width: 1024px) 92vw, 500px" type="image/webp" />
+              <img
+                src={product.imgFallback}
+                alt={productSearchName(product, lang)}
+                width="640"
+                height="640"
+                decoding="async"
+                className="w-full h-full object-cover"
+              />
+            </picture>
+          </div>
         </div>
-        <div className="bm-modal-body">
-          <div className="flex items-center gap-2 mb-2">
-            <span className="px-3 py-0.5 rounded-full bg-[#E9EFE4] text-[#3B6146] text-[11px] font-bold tracking-wider uppercase">
+
+        {/* Product Specifications & Order Panel */}
+        <div className="lg:col-span-7 p-6 sm:p-9 lg:p-11 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5 mb-3">
+            <span className="px-3 py-1 rounded-full bg-[#E9EFE4] text-[#243E2C] text-xs font-semibold tracking-wider uppercase">
               {displayTag}
             </span>
-            <span className="text-xs font-semibold text-[#8C6A2E] bg-[#F8F4EA] px-2.5 py-0.5 rounded-full border border-[#C5A869]/30">
-              ฿{product.price || 90} / {lang === 'th' ? 'แพ็ค' : 'pack'}
+            <span className="text-xs font-semibold text-[#8C6A2E] bg-[#F8F4EA] px-3 py-1 rounded-full border border-[#C5A869]/30 tabular-nums">
+              ฿{product.price || 90} / {isTh ? 'แพ็ค (500g)' : 'pack (500g)'}
             </span>
           </div>
 
-          <h1 className="bm-h1" id="product-title" ref={titleRef} tabIndex={-1} style={{ marginTop: 0 }}>{productHeading(product, lang)}</h1>
-          <p className="bm-product-flavor" style={{ marginTop: 4, fontStyle: 'italic', color: '#7A6E63' }}>{displayFlavor}</p>
-          <p className="bm-body" style={{ marginTop: 14 }}>{displayNote}</p>
-          <a className="inline-block mt-4 text-[#3B6146] underline" href={buildPath({ page: 'Wholesale', lang })}>
-            {lang === 'th' ? 'ดูราคาส่งทุกรสเทียบกัน' : 'Compare products & wholesale pricing'}
+          <h1
+            className="font-['Fraunces'] text-3xl sm:text-4xl font-semibold text-[#2B241E] leading-tight tracking-tight focus:outline-none"
+            id="product-title"
+            ref={titleRef}
+            tabIndex={-1}
+          >
+            {productHeading(product, lang)}
+          </h1>
+          <p className="text-base font-medium text-[#3B6146] mt-1.5">{displayFlavor}</p>
+          <p className="text-[15.5px] text-[#5C5248] leading-relaxed mt-4">{displayNote}</p>
+
+          <a
+            className="inline-block mt-4 text-sm font-medium text-[#3B6146] underline underline-offset-4 hover:text-[#243E2C]"
+            href={buildPath({ page: 'Wholesale', lang })}
+          >
+            {isTh ? 'ดูราคาส่งทุกรสเทียบกัน' : 'Compare products & wholesale pricing'}
           </a>
-          
+
           {product.pairings && (
-            <div style={{ marginTop: 14 }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: '#7A6E63', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.05em' }}>
-                {lang === 'th' ? 'เมนูที่เข้ากัน' : 'Recommended Menu Pairings:'}
+            <div className="mt-6">
+              <div className="text-xs font-semibold text-[#7A6E63] mb-2.5 uppercase tracking-wider">
+                {isTh ? 'เมนูที่เข้ากัน' : 'Recommended Menu Pairings'}
               </div>
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
-                {(lang === 'th' ? (product.pairingsTh || product.pairings) : product.pairings).map((p, i) => (
-                  <span key={i} style={{ fontSize: 12.5, fontWeight: 500, color: '#243E2C', background: '#E9EFE4', padding: '4px 10px', borderRadius: 6 }}>
-                    {p}
+              <div className="flex flex-wrap gap-2">
+                {(isTh ? (product.pairingsTh || product.pairings) : product.pairings).map((p, i) => (
+                  <span
+                    key={i}
+                    className="text-xs font-medium text-[#243E2C] bg-[#F4EDE2] px-3 py-1.5 rounded-full border border-[#2B241E]/6"
+                  >
+                    {stripLeadingEmoji(p)}
                   </span>
                 ))}
               </div>
             </div>
           )}
 
-          <div className="bm-spec-grid" role="list" aria-label="Product specifications" style={{ marginTop: 20 }}>
-            <div role="listitem"><div className="k">{t.modalPack}</div><div className="v">{lang === 'th' ? `${product.packSize.replace('g', ' กรัม')} (เนื้อ ${product.drainedWeight.replace('g', ' กรัม')} ได้ประมาณ 20 แก้ว)` : `${product.packSize} (drained ${product.drainedWeight}; ~20 × 15g)`}</div></div>
-            <div role="listitem"><div className="k">{t.modalShelf}</div><div className="v">{t.storageUnopened}</div></div>
-            <div role="listitem"><div className="k">{t.modalStorage}</div><div className="v">{t.storageOpened}</div></div>
-            <div role="listitem"><div className="k">{t.modalOrigin}</div><div className="v">{t.factoryOrigin}</div></div>
+          <div className="bm-spec-grid" role="list" aria-label="Product specifications">
+            <div role="listitem">
+              <div className="k">{t.modalPack}</div>
+              <div className="v">
+                {isTh
+                  ? `${product.packSize.replace('g', ' กรัม')} (เนื้อ ${product.drainedWeight.replace('g', ' กรัม')} ได้ประมาณ 20 แก้ว)`
+                  : `${product.packSize} (drained ${product.drainedWeight}; ~20 × 15g)`}
+              </div>
+            </div>
+            <div role="listitem">
+              <div className="k">{t.modalShelf}</div>
+              <div className="v">{t.storageUnopened}</div>
+            </div>
+            <div role="listitem">
+              <div className="k">{t.modalStorage}</div>
+              <div className="v">{t.storageOpened}</div>
+            </div>
+            <div role="listitem">
+              <div className="k">{t.modalOrigin}</div>
+              <div className="v">{t.factoryOrigin}</div>
+            </div>
           </div>
-          
-          <section aria-labelledby="serving-guidance" style={{ marginTop: 20 }}>
-            <h2 id="serving-guidance" className="text-lg font-semibold">{t.servingTitle}</h2>
-            <p className="bm-body" style={{ marginTop: 8 }}>{t.syrupGuidance}</p>
-            <p className="bm-body" style={{ marginTop: 8 }}>{t.childWarning}</p>
-            {product.containsGluten && <p className="bm-body" style={{ marginTop: 8 }}><strong>{t.allergenWarning}</strong></p>}
+
+          <section aria-labelledby="serving-guidance" className="mt-6 space-y-2 text-sm text-[#5C5248] leading-relaxed">
+            <h2 id="serving-guidance" className="text-base font-semibold text-[#2B241E]">{t.servingTitle}</h2>
+            <p>{t.syrupGuidance}</p>
+            <p>{t.childWarning}</p>
+            {product.containsGluten && (
+              <p className="text-[#2B241E]"><strong>{t.allergenWarning}</strong></p>
+            )}
           </section>
 
           {product.id === 'osmanthus' && (
-            <section id="product-faq" aria-labelledby="product-faq-title" style={{ marginTop: 20 }}>
-              <h2 id="product-faq-title" className="text-lg font-semibold">{lang === 'th' ? 'บุกหอมหมื่นลี้ต่างจากมุกป๊อปยังไง' : 'Is Osmanthus Konjac popping boba?'}</h2>
-              <p className="bm-body" style={{ marginTop: 8 }}>{lang === 'th' ? 'บุกหอมหมื่นลี้เป็นท็อปปิ้งบุก ไม่ใช่มุกป๊อป กัดแล้วไม่แตก แต่เคี้ยวหนึบ ๆ แทน' : 'Osmanthus Konjac is a konjac topping, not popping boba.'}</p>
+            <section id="product-faq" aria-labelledby="product-faq-title" className="mt-6 p-4 rounded-2xl bg-[#FAF6EF] border border-[#2B241E]/8 text-sm">
+              <h2 id="product-faq-title" className="text-base font-semibold text-[#2B241E] mb-1.5">
+                {isTh ? 'บุกหอมหมื่นลี้ต่างจากมุกป๊อปยังไง' : 'Is Osmanthus Konjac popping boba?'}
+              </h2>
+              <p className="text-[#5C5248] leading-relaxed">
+                {isTh ? 'บุกหอมหมื่นลี้เป็นท็อปปิ้งบุก ไม่ใช่มุกป๊อป กัดแล้วไม่แตก แต่เคี้ยวหนึบ ๆ แทน' : 'Osmanthus Konjac is a konjac topping, not popping boba.'}
+              </p>
             </section>
           )}
 
           {articles.length > 0 && (
-            <section id="related-articles" aria-labelledby="related-articles-title" style={{ marginTop: 20 }}>
-              <h2 id="related-articles-title" className="text-lg font-semibold">{lang === 'th' ? 'บทความที่เกี่ยวข้อง' : 'Related reading'}</h2>
-              <ul className="bm-article-list">
+            <section id="related-articles" aria-labelledby="related-articles-title" className="mt-6">
+              <h2 id="related-articles-title" className="text-base font-semibold text-[#2B241E] mb-2">
+                {isTh ? 'บทความที่เกี่ยวข้อง' : 'Related reading'}
+              </h2>
+              <ul className="space-y-2 list-none p-0 m-0">
                 {articles.map(article => (
-                  <li key={article.id}><a className="bm-inline-link" href={buildPath({ page: 'Blog', articleId: article.id, lang })}>{lang === 'th' ? article.titleTh : article.title}</a></li>
+                  <li key={article.id}>
+                    <a
+                      className="text-sm font-medium text-[#3B6146] underline underline-offset-4 hover:text-[#243E2C]"
+                      href={buildPath({ page: 'Blog', articleId: article.id, lang })}
+                    >
+                      {isTh ? article.titleTh : article.title}
+                    </a>
+                  </li>
                 ))}
               </ul>
             </section>
           )}
 
-          <div className="bm-buy-row" style={{ marginTop: 22, display: 'flex', flexDirection: 'column', gap: 12 }}>
-            <div className="flex items-center justify-between px-3 py-2 rounded-xl bg-[#F5EFE6] text-xs text-[#5C5248]">
-              <span>{lang === 'th' ? 'จำนวน:' : 'Selected Quantity:'} <strong>{qty} {lang === 'th' ? 'แพ็ค' : 'packs'} (฿{(product.price || 90) * qty})</strong></span>
-              <span>{lang === 'th' ? 'ประมาณ' : 'Estimated:'} <strong>~{qty * 20} {lang === 'th' ? 'แก้ว' : 'servings'}</strong></span>
+          {/* Order Quantity & Contact Actions */}
+          <div className="mt-8 pt-6 border-t border-[#2B241E]/10 flex flex-col gap-3.5">
+            <div className="flex items-center justify-between px-4 py-2.5 rounded-xl bg-[#F5EFE6] text-xs sm:text-sm text-[#5C5248] tabular-nums">
+              <span>
+                {isTh ? 'จำนวนที่เลือก:' : 'Selected Quantity:'}{' '}
+                <strong className="text-[#2B241E]">{qty} {isTh ? 'แพ็ค' : 'packs'} (฿{((product.price || 90) * qty).toLocaleString()})</strong>
+              </span>
+              <span>
+                {isTh ? 'ได้ประมาณ' : 'Estimated:'}{' '}
+                <strong className="text-[#2B241E]">~{qty * 20} {isTh ? 'แก้ว' : 'servings'}</strong>
+              </span>
             </div>
 
-            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 12, alignItems: 'center' }}>
-              <div className="bm-stepper" role="group" aria-label="Order quantity" style={{ borderRadius: 999 }}>
-                <button aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
-                <span aria-live="polite" aria-atomic="true" style={{ fontWeight: 600 }}>{qty}</span>
-                <button aria-label="Increase quantity" onClick={() => setQty(qty + 1)}>+</button>
+            <div className="flex flex-wrap gap-3 items-center">
+              <div className="bm-stepper rounded-full!" role="group" aria-label="Order quantity">
+                <button type="button" aria-label="Decrease quantity" onClick={() => setQty(Math.max(1, qty - 1))}>−</button>
+                <span aria-live="polite" aria-atomic="true" className="font-semibold tabular-nums">{qty}</span>
+                <button type="button" aria-label="Increase quantity" onClick={() => setQty(qty + 1)}>+</button>
               </div>
-              <a data-contact-intent="quote" className="bm-btn bm-btn--primary" style={{ flex: 1, justifyContent: 'center', textAlign: 'center', borderRadius: 999 }} href={quoteHref}>
-                {t.modalCta} ({qty} {lang === 'th' ? 'แพ็ค' : 'packs'})
+              <a
+                data-contact-intent="quote"
+                className="flex-1 min-w-[200px] px-6 py-3.5 rounded-full bg-[#243E2C] hover:bg-[#3B6146] text-white font-semibold text-sm text-center transition-colors"
+                href={quoteHref}
+              >
+                {t.modalCta} ({qty} {isTh ? 'แพ็ค' : 'packs'})
               </a>
             </div>
-            
-            <a 
-              href={lineHref} 
-              target="_blank" 
-              rel="noopener noreferrer"
-              className="bm-btn bm-btn--ghost" 
-              style={{ justifyContent: 'center', borderColor: '#06c755', color: '#06c755', borderRadius: 999, background: 'rgba(6,199,85,0.06)' }}
-            >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" style={{ marginRight: 6 }}>
-                <path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.32 2.15 6.22 5.38 7.68-.24.88-.86 3.19-.99 3.69 0 0-.05.21.11.31.16.1.33.02.33.02.44-.06 5.1-3.34 5.86-3.88.44.06.87.09 1.31.09 5.52 0 10-3.92 10-8.75S17.52 2 12 2z"/>
-              </svg>
-              {lang === 'th' ? 'ทัก LINE สั่งของ' : 'Order & Inquire via LINE'}
-            </a>
-          </div>
 
-          <p className="bm-small" style={{ marginTop: 10, textAlign: 'center' }}>{t.modalSmall}</p>
+            <a
+              href={lineHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-full px-6 py-3.5 rounded-full bg-white hover:bg-[#F5EFE6] border border-[#2B241E]/18 text-[#2B241E] font-semibold text-sm flex items-center justify-center gap-2.5 transition-colors"
+            >
+              <span className="w-2.5 h-2.5 rounded-full bg-[#06c755]" aria-hidden="true" />
+              <span>{isTh ? 'ทัก LINE สั่งของ' : 'Order & Inquire via LINE'}</span>
+            </a>
+
+            <p className="text-xs text-[#7A6E63] text-center">{t.modalSmall}</p>
+          </div>
         </div>
       </div>
     </section>

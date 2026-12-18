@@ -6,6 +6,9 @@
   "engines": {
     "node": ">=22"
   },
+  "browserslist": [
+    "defaults"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "node scripts/generate-sitemap.js && vite build && node scripts/split-blog-bodies.mjs && node scripts/prerender.js",

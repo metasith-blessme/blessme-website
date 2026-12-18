@@ -21,7 +21,7 @@
 
 /* ---- Typography System ---- */
 
-/* Universal Thai typography override for Google Sans */
+/* Universal Thai typography override for IBM Plex Sans Thai */
 html[lang="th"],
 html[lang="th"] body,
 html[lang="th"] h1,
@@ -38,7 +38,7 @@ html[lang="th"] input,
 html[lang="th"] select,
 html[lang="th"] textarea,
 html[lang="th"] [class*="font-"] {
-  font-family: 'Google Sans', 'Google Sans Text', 'Prompt', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
+  font-family: 'IBM Plex Sans Thai', 'Inter', ui-sans-serif, system-ui, -apple-system, sans-serif !important;
 }
 
 /* ---- Design tokens ---- */
@@ -68,10 +68,10 @@ html[lang="th"] [class*="font-"] {
   --ci-sky-ink:     #2B241E;
   
   /* Typography */
-  --font-display:   'Fraunces', 'Google Sans', Georgia, serif;
-  --font-editorial: 'Fraunces', 'Google Sans', Georgia, serif;
-  --font-body:      'Inter', 'Google Sans', ui-sans-serif, system-ui, sans-serif;
-  --font-mono:      'JetBrains Mono', 'Google Sans', monospace;
+  --font-display:   'Fraunces', 'IBM Plex Sans Thai', Georgia, serif;
+  --font-editorial: 'Fraunces', 'IBM Plex Sans Thai', Georgia, serif;
+  --font-body:      'Inter', 'IBM Plex Sans Thai', ui-sans-serif, system-ui, sans-serif;
+  --font-mono:      'Inter', 'IBM Plex Sans Thai', ui-monospace, monospace;
 
   /* Type scale */
   --fs-hero:  clamp(48px, 6.5vw, 84px);
@@ -102,57 +102,34 @@ html[lang="th"] [class*="font-"] {
   --bm-article-quote-size: 28px;
 }
 
-/* ---- Thai Font Application (Google Fonts: Google Sans) ---- */
+/* ---- Thai Font Application (IBM Plex Sans Thai — clean modern editorial scale) ---- */
 [lang="th"], .lang-th {
-  --font-display: 'Google Sans', 'Prompt', 'Fraunces', Georgia, serif;
-  --font-editorial: 'Google Sans', 'Prompt', 'Fraunces', Georgia, serif;
-  --font-body: 'Google Sans', 'Prompt', 'Inter', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: 'Google Sans', 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
-  font-family: 'Google Sans', 'Prompt', 'Inter', ui-sans-serif, -apple-system, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --font-display: 'IBM Plex Sans Thai', 'Inter', ui-sans-serif, -apple-system, sans-serif;
+  --font-editorial: 'IBM Plex Sans Thai', 'Inter', ui-sans-serif, -apple-system, sans-serif;
+  --font-body: 'IBM Plex Sans Thai', 'Inter', ui-sans-serif, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Sans Thai', ui-monospace, 'SF Mono', Menlo, monospace;
+  font-family: 'IBM Plex Sans Thai', 'Inter', ui-sans-serif, -apple-system, sans-serif;
 }
-[lang="th"] .bm-links a{font-size:24px;}
-[lang="th"] .bm-nav-contact-line{font-size:20px;}
-[lang="th"] .bm-btn{font-size:21px;}
-[lang="th"] .bm-eyebrow{font-size:17px;}
-[lang="th"] .bm-h1{font-size:clamp(50px,5.4vw,72px);}
-[lang="th"] .bm-h2-cta{font-size:48px;}
-[lang="th"] .bm-body{font-size:24px;line-height:1.78;}
-[lang="th"] .bm-lead{font-size:34px;line-height:1.52;}
-[lang="th"] .bm-lead-sub{font-size:26px;}
-[lang="th"] .bm-small{font-size:18px;}
-[lang="th"] .bm-meta{font-size:16px;}
-[lang="th"] .bm-hero-title{font-size:clamp(62px,6.4vw,92px);}
-[lang="th"] .bm-hero-sub{font-size:27px;line-height:1.72;}
-[lang="th"] .bm-hero-meta{font-size:17px;}
-[lang="th"] .bm-showroom-name{font-size:22px;line-height:1.35;min-height:2.7em;}
-[lang="th"] .bm-trustbar-item .n{font-size:62px;}
-[lang="th"] .bm-trustbar-item .l{font-size:17px;}
-[lang="th"] .bm-recipe-title{font-size:40px;}
-[lang="th"] .bm-product-flavor{font-size:26px;}
-[lang="th"] .bm-product-note{font-size:24px;line-height:1.72;}
-[lang="th"] .bm-card-cta{font-size:17px;}
-[lang="th"] .bm-spec-grid .k{font-size:17px;}
-[lang="th"] .bm-spec-grid .v{font-size:26px;}
-[lang="th"] .bm-stat .n{font-size:56px;}
-[lang="th"] .bm-stat .l{font-size:17px;}
-[lang="th"] .bm-solution-num{font-size:46px;}
-[lang="th"] .bm-solution-title{font-size:38px;}
-[lang="th"] .bm-solution-desc{font-size:24px;line-height:1.72;}
-[lang="th"] .bm-faq-q{font-size:34px;}
-[lang="th"] .bm-faq-a{font-size:25px;line-height:1.78;}
-[lang="th"] .bm-contact-k{font-size:17px;}
-[lang="th"] .bm-contact-v{font-size:30px;}
-[lang="th"] .bm-contact-sub{font-size:22px;}
-[lang="th"] .bm-footer-blessing{font-size:36px;}
-[lang="th"] .bm-footer-cols a{font-size:23px;}
-[lang="th"] .bm-footer-fine{font-size:17px;}
-[lang="th"] .bm-blog-intro .bm-eyebrow{font-size:20px;}
-[lang="th"] .bm-blog-intro .bm-h1{font-size:clamp(58px,6vw,84px);}
-[lang="th"] .bm-blog-lead{font-size:28px;line-height:1.72;}
-[lang="th"] .bm-blog-search-label,[lang="th"] .bm-blog-count{font-size:15px;}
-[lang="th"] .bm-blog-search input{font-size:22px;}
-[lang="th"] .bm-filter-pill{font-size:15px;height:48px;padding:0 20px;}
-[lang="th"] .bm-blog-results-head .bm-eyebrow{font-size:18px;}
+[lang="th"] .bm-body{font-size:17px;line-height:1.75;}
+[lang="th"] .bm-lead{font-size:21px;line-height:1.6;}
+[lang="th"] .bm-lead-sub{font-size:18px;font-style:normal;}
+[lang="th"] .bm-small{font-size:14px;}
+[lang="th"] .bm-meta{font-size:13px;letter-spacing:0.06em;}
+[lang="th"] .bm-eyebrow{font-size:13px;letter-spacing:0.06em;}
+[lang="th"] .bm-h1{font-size:clamp(32px,4vw,50px);line-height:1.18;}
+[lang="th"] .bm-h2-cta{font-size:clamp(26px,3vw,36px);line-height:1.25;}
+[lang="th"] .bm-faq-q{font-size:19px;line-height:1.5;}
+[lang="th"] .bm-faq-a{font-size:16px;line-height:1.75;}
+[lang="th"] .bm-spec-grid .k{font-size:12px;letter-spacing:0.08em;}
+[lang="th"] .bm-spec-grid .v{font-size:16px;line-height:1.5;}
+[lang="th"] .bm-product-flavor{font-style:normal;font-size:16px;}
+[lang="th"] .bm-blog-intro .bm-h1{font-size:clamp(34px,4.5vw,54px);line-height:1.18;}
+[lang="th"] .bm-blog-lead{font-size:18px;line-height:1.72;}
+[lang="th"] .bm-article-title{font-size:clamp(30px,4.5vw,48px);line-height:1.2;}
+[lang="th"] .bm-article-p,[lang="th"] .bm-article-list li{font-size:17px;line-height:1.8;}
+[lang="th"] .bm-article-h2{font-size:28px;line-height:1.3;}
+[lang="th"] .bm-article-h3{font-size:22px;line-height:1.35;}
+[lang="th"] .bm-article-quote{font-size:21px;font-style:normal;}
 
 /* ---- Reset ---- */
 *{box-sizing:border-box;}
@@ -246,17 +223,6 @@ html,body{margin:0;padding:0;background:var(--paper);color:var(--ink);font-famil
 .bm-hero-content{display:flex;flex-direction:column;gap:22px;position:relative;z-index:2;}
 .bm-hero-title{font-family:var(--font-display);font-weight:600;font-size:clamp(48px,5.6vw,76px);line-height:1;letter-spacing:-0.025em;color:var(--ci-sky-ink);margin:0;text-wrap:balance;}
 .bm-hero-sub{font-size:20px;line-height:1.65;color:rgba(43,36,30,0.74);margin:0;max-width:50ch;}
-html[lang="th"] p.bm-hero-tagline{
-  font-family:'Mali',sans-serif !important;
-  font-weight:500;
-  font-size:clamp(2rem,5.2vw,3.25rem);
-  line-height:1.55;
-  color:#3B6146;
-  margin:0 0 1.5rem;
-  max-width:16em;
-  min-height:3.1em;
-  text-wrap:balance;
-}
 .bm-hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:6px;}
 .bm-hero-meta{display:flex;gap:14px;align-items:center;font-family:var(--font-mono);font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ci-sky-deep);margin-top:12px;}
 .bm-hero-meta .bm-checks{color:var(--ci-sky);font-size:14px;letter-spacing:4px;}
@@ -823,6 +789,51 @@ body{
 .bm-customer-grid a{color:#3B6146;font-weight:600;}
 @media (max-width:767px){
   .bm-customer-proof,.bm-customer-grid{grid-template-columns:1fr;}
+}
+
+/* ---- Editorial Homepage Accordion FAQ (keeps answers in DOM for SEO) ---- */
+.bm-accordion summary {
+  list-style: none;
+}
+.bm-accordion summary::-webkit-details-marker {
+  display: none;
+}
+.bm-accordion[open] .bm-accordion-plus {
+  transform: rotate(45deg);
+}
+
+/* ---- Refined Range Slider for ROI Calculator ---- */
+.bm-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.18);
+  outline: none;
+}
+.bm-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E5C378;
+  border: 3px solid #1C3223;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+.bm-range::-webkit-slider-thumb:hover {
+  transform: scale(1.12);
+}
+.bm-range::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #E5C378;
+  border: 3px solid #1C3223;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+  cursor: pointer;
 }
 
 /* ---- Mobile Performance & Touch Smoothness Optimization ---- */

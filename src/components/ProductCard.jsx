@@ -3,102 +3,115 @@ import { T } from '../constants/translations';
 import { productSearchName, productImgSrcSet } from '../constants/products';
 import { buildPath, handleLinkClick } from '../lib/routing';
 
-const ProductCard = React.memo(function ProductCard({ product, blessed, onClick, lang, index }) {
+function stripLeadingEmoji(text) {
+  return String(text || '').replace(/^[^\p{L}\p{N}]+/u, '').trim();
+}
+
+const ProductCard = React.memo(function ProductCard({ product, blessed, onClick, lang }) {
   const t = T[lang];
-  const displayName = lang === 'th' ? product.nameTh : product.name;
-  const displayNote = lang === 'th' ? product.noteTh : product.note;
-  const displayFlavor = lang === 'th' && product.flavorTh ? product.flavorTh : product.flavor;
-  const displayTag = lang === 'th' ? 'ขายส่ง' : product.tag;
+  const isTh = lang === 'th';
+  const displayName = isTh ? product.nameTh : product.name;
+  const displayNote = isTh ? product.noteTh : product.note;
+  const displayFlavor = isTh && product.flavorTh ? product.flavorTh : product.flavor;
+  const displayTag = blessed
+    ? (isTh ? 'รสซิกเนเจอร์' : 'Signature')
+    : (isTh ? 'ขายส่ง' : product.tag);
+  const price = product.price || 90;
+  const perCup = (price / 20).toFixed(isTh ? 2 : 1);
 
   return (
     <a
       href={buildPath({ page: 'Products', productId: product.id, lang })}
-      className="group cursor-pointer bg-white rounded-[28px] p-6 sm:p-7 border border-[#2B241E]/8 shadow-[0_4px_24px_rgba(43,36,30,0.04)] hover:shadow-[0_20px_48px_rgba(59,97,70,0.12)] hover:border-[#3B6146]/35 transition-all duration-300 flex flex-col h-full relative"
+      className="group cursor-pointer bg-white rounded-[24px] overflow-hidden border border-[#2B241E]/8 shadow-[0_2px_16px_rgba(43,36,30,0.04)] hover:shadow-[0_20px_44px_rgba(43,36,30,0.10)] hover:border-[#3B6146]/30 transition-all duration-300 flex flex-col h-full relative"
       onClick={(e) => handleLinkClick(e, onClick)}
-      aria-label={`${lang === 'th' ? 'ดูรายละเอียด' : 'View details for'} ${productSearchName(product, lang)}`}
+      aria-label={`${isTh ? 'ดูรายละเอียด' : 'View details for'} ${productSearchName(product, lang)}`}
     >
-      {/* Image Container with Price Badge and Gold Seal */}
-      <div className="relative w-full aspect-[4/3] mb-6 bg-[#F5EFE6] rounded-[20px] overflow-hidden flex items-center justify-center border border-[#2B241E]/4">
-        
-        {/* Gold Seal Icon */}
-        <div className="absolute top-3.5 left-3.5 z-10 flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/90 backdrop-blur border border-[#C5A869]/30 shadow-sm">
-          <span className="w-2 h-2 rounded-full bg-[#C5A869]"></span>
-          <span className="text-[11px] font-bold text-[#8C6A2E] tracking-wider uppercase">{displayTag}</span>
-        </div>
-
-        {/* Wholesale Price Tag */}
-        <div className="absolute top-3.5 right-3.5 z-10 px-3 py-1 rounded-full bg-[#2E4F38] text-white shadow-sm flex flex-col items-center leading-none">
-          <span className="text-[12px] font-bold tracking-tight">฿{product.price || 90}</span>
-          <span className="text-[9px] opacity-80 mt-0.5">{lang === 'th' ? 'ต่อแพ็ค' : 'per pack'}</span>
-        </div>
-
-        {/* Product Photo */}
-        <picture className="w-full h-full p-6 flex items-center justify-center">
-          <source srcSet={productImgSrcSet(product)} sizes="(max-width: 768px) 280px, 360px" type="image/webp" />
+      {/* Full-bleed 1:1 Studio Product Photo (no nested padding frame) */}
+      <div className="relative w-full aspect-square bg-[#EDE4D5] overflow-hidden">
+        <picture className="block w-full h-full">
+          <source srcSet={productImgSrcSet(product)} sizes="(max-width: 768px) 92vw, (max-width: 1024px) 46vw, 400px" type="image/webp" />
           <img
             src={product.imgFallback}
             alt={productSearchName(product, lang)}
-            width="360"
-            height="360"
+            width="640"
+            height="640"
             loading="lazy"
             decoding="async"
-            className="w-full h-full object-contain group-hover:scale-110 transition-transform duration-500 ease-out drop-shadow-md"
+            className="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500 ease-out"
           />
         </picture>
+
+        {/* Subtle top gradient for badge legibility */}
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-[#2B241E]/20 to-transparent" />
+
+        {/* Left Tag Badge */}
+        <div className={`absolute top-4 left-4 z-10 inline-flex items-center gap-1.5 px-3 py-1 rounded-full backdrop-blur-md text-[11px] font-semibold tracking-wider uppercase shadow-xs ${
+          blessed
+            ? 'bg-[#243E2C]/90 text-[#F3E2BA] border border-[#C5A869]/40'
+            : 'bg-white/92 text-[#2B241E] border border-white/60'
+        }`}>
+          {blessed && <span className="w-1.5 h-1.5 rounded-full bg-[#D8B872]" />}
+          <span>{displayTag}</span>
+        </div>
+
+        {/* Right Price Badge */}
+        <div className="absolute top-4 right-4 z-10 px-3.5 py-1.5 rounded-full bg-white/95 backdrop-blur-md text-[#243E2C] shadow-xs border border-[#2B241E]/8 flex items-baseline gap-1">
+          <span className="text-sm font-bold tabular-nums">฿{price}</span>
+          <span className="text-[11px] text-[#7A6E63] font-medium">/ 500g</span>
+        </div>
       </div>
 
       {/* Content Area */}
-      <div className="flex flex-col flex-grow">
-        
-        <div className="flex items-baseline justify-between mb-1.5">
-          <h3 className="text-[28px] font-semibold text-[#2B241E] font-['Fraunces'] tracking-tight group-hover:text-[#3B6146] transition-colors">
+      <div className="p-6 sm:p-7 flex flex-col flex-grow">
+        <div className="flex items-baseline justify-between gap-3 mb-1">
+          <h3 className="text-[24px] font-semibold text-[#2B241E] font-['Fraunces'] tracking-tight group-hover:text-[#3B6146] transition-colors leading-snug">
             {displayName}
           </h3>
-          <span className="text-xs font-semibold text-[#3B6146] bg-[#E9EFE4] px-2.5 py-0.5 rounded-full">
-            500g
+          <span className="text-xs font-medium text-[#7A6E63] shrink-0">
+            {isTh ? 'เนื้อ 300g' : '300g drained'}
           </span>
         </div>
-        
+
         {/* Tasting Notes */}
-        <div className="text-[13.5px] font-medium text-[#7A6E63] italic mb-3">
+        <div className="text-[13.5px] font-medium text-[#3B6146] mb-3">
           {displayFlavor}
         </div>
 
         {/* Note */}
-        <p className="text-[14.5px] font-normal text-[#5C5248] mb-4 leading-relaxed">
+        <p className="text-[14.5px] font-normal text-[#5C5248] mb-5 leading-relaxed">
           {displayNote}
         </p>
 
-        {/* Café Menu Application Badges */}
+        {/* Clean Café Menu Application Tags */}
         {product.pairings && (
-          <div className="flex flex-wrap gap-1.5 mb-4">
-            {(lang === 'th' ? (product.pairingsTh || product.pairings) : product.pairings).map((pairing, idx) => (
-              <span 
-                key={idx} 
-                className="text-[11.5px] font-medium text-[#4A4036] bg-[#F4EDE2] hover:bg-[#EAE0D1] px-2.5 py-0.5 rounded-md border border-[#2B241E]/6 transition-colors"
+          <div className="flex flex-wrap gap-1.5 mb-5">
+            {(isTh ? (product.pairingsTh || product.pairings) : product.pairings).map((pairing, idx) => (
+              <span
+                key={idx}
+                className="text-[11.5px] font-medium text-[#4A4036] bg-[#F5EFE6] px-2.5 py-1 rounded-full border border-[#2B241E]/6"
               >
-                {pairing}
+                {stripLeadingEmoji(pairing)}
               </span>
             ))}
           </div>
         )}
 
         {/* Card Footer with Unit Metric & CTA */}
-        <div className="mt-auto pt-4 border-t border-[#2B241E]/6 flex items-center justify-between">
-          <div className="text-xs text-[#7A6E63]">
-            {lang === 'th' ? <><span className="font-semibold text-[#2B241E]">20</span> แก้ว · แก้วละ {((product.price || 90)/20).toFixed(2)} บาท</> : <><span className="font-semibold text-[#2B241E]">~20</span> {`servings (${((product.price || 90)/20).toFixed(1)}฿/cup)`}</>}
+        <div className="mt-auto pt-4 border-t border-[#2B241E]/8 flex items-center justify-between gap-2">
+          <div className="text-xs text-[#6E6257] tabular-nums">
+            {isTh
+              ? <><strong className="font-semibold text-[#2B241E]">~20 แก้ว</strong> · {perCup}฿/แก้ว</>
+              : <><strong className="font-semibold text-[#2B241E]">~20 cups</strong> · {perCup}฿/cup</>
+            }
           </div>
 
-          <div className="text-[13px] font-semibold tracking-wider uppercase text-[#3B6146] inline-flex items-center gap-1.5 group-hover:gap-2.5 transition-all">
-            <span>{t.viewDetails}</span>
-            <div className="w-6 h-6 rounded-full bg-[#3B6146] text-white flex items-center justify-center group-hover:bg-[#243E2C] transition-colors shadow-sm">
-              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M5 12h14M12 5l7 7-7 7" />
-              </svg>
-            </div>
+          <div className="text-[13px] font-semibold text-[#243E2C] inline-flex items-center gap-1.5 group-hover:gap-2 transition-all">
+            <span>{t.viewDetails.replace(/\s*→$/, '')}</span>
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
           </div>
         </div>
-
       </div>
     </a>
   );

@@ -29,64 +29,74 @@ export default function RoiCalculator({ lang }) {
   const lineUrl = `https://line.me/R/ti/p/@blessmethailand?text=${encodeURIComponent(lineQuoteMsg)}`;
 
   return (
-    <div className="w-full bg-[#243E2C] text-white rounded-[28px] sm:rounded-[32px] p-6 sm:p-10 md:p-14 border border-[#3B6146]/40 shadow-2xl relative overflow-hidden my-10 sm:my-14">
-      
-      {/* Ambient background glow */}
-      <div className="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-[#C5A869]/20 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none" />
-      <div className="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-[#3B6146]/40 rounded-full blur-[80px] sm:blur-[100px] pointer-events-none" />
+    <div className="w-full bg-[#1E3526] text-white rounded-[28px] p-6 sm:p-10 md:p-12 border border-[#3B6146]/40 shadow-[0_24px_60px_rgba(30,53,38,0.16)] relative overflow-hidden mb-10 sm:mb-12">
+
+      {/* Subtle warm editorial corner light */}
+      <div className="absolute -top-28 -right-28 w-80 h-80 bg-[#C5A869]/15 rounded-full blur-[90px] pointer-events-none" />
 
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
+
         {/* Left Column: Sliders & Controls */}
         <div className="lg:col-span-7 flex flex-col">
-          
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#3B6146]/60 border border-[#C5A869]/30 text-[#E5C378] text-xs font-semibold tracking-wider uppercase mb-4 w-fit">
-            <span>{isTh ? 'ลองคิดกำไร' : 'B2B Profit Uplift Calculator'}</span>
+
+          <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-[0.16em] uppercase text-[#E5C378] mb-3">
+            <span className="w-4 h-px bg-[#E5C378]" />
+            <span>{isTh ? 'ลองคำนวณกำไรร้าน' : 'B2B Profit Uplift Calculator'}</span>
           </div>
 
-          <h2 className="font-['Fraunces'] text-2xl sm:text-4xl md:text-5xl font-semibold leading-tight text-white mb-3">
-            {isTh ? 'ใส่ท็อปปิ้งแล้วร้านคุณได้เพิ่มเท่าไหร่' : 'Calculate Your Monthly Menu Uplift'}
+          <h2 className="font-['Fraunces'] text-2xl sm:text-4xl font-semibold leading-tight text-white mb-3">
+            {isTh ? 'ใส่ท็อปปิ้งแล้วร้านได้กำไรเพิ่มเท่าไหร่' : 'Calculate Your Monthly Menu Uplift'}
           </h2>
-          <p className="text-white/70 text-sm sm:text-lg mb-6 sm:mb-8 font-normal leading-relaxed">
-            {isTh 
-              ? `เลือกรส ขนาดตัก และจำนวนแก้วต่อวันของร้าน แล้วดูว่าท็อปปิ้งช่วยเพิ่มกำไรได้เท่าไหร่ (คิดเฉพาะค่าท็อปปิ้ง ยังไม่หักค่าแรง ค่าส่ง และของเสีย)`
+          <p className="text-white/70 text-sm sm:text-base mb-6 sm:mb-8 font-normal leading-relaxed">
+            {isTh
+              ? 'เลือกรส ขนาดตัก และจำนวนแก้วต่อวัน เพื่อดูส่วนต่างกำไรจากท็อปปิ้ง (คำนวณเฉพาะต้นทุนท็อปปิ้ง ยังไม่หักค่าแรง ค่าส่ง และของเสีย)'
               : `Illustration: ${product.price} THB per ${product.packSize} pack, ${product.drainedWeight} drained, ${portionGrams}g per serving. Contribution before labour, shipping, tax, waste and other expenses — not net profit. Assumes sales every day.`}
           </p>
 
-          <div className="grid grid-cols-2 gap-3 mb-5">
-            <label>{isTh ? 'สินค้า' : 'Product'}
-              <select className="block w-full bg-[#1C3223] text-white p-3 rounded-lg mt-2" value={productId} onChange={e => setProductId(e.target.value)}>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 mb-5">
+            <label className="text-xs font-semibold uppercase tracking-wider text-white/75">
+              {isTh ? 'เลือกรสสินค้า' : 'Product'}
+              <select
+                className="block w-full bg-[#15281C] text-white text-sm font-medium px-4 py-3 rounded-xl border border-white/12 mt-2 focus:outline-none focus:border-[#E5C378]"
+                value={productId}
+                onChange={e => setProductId(e.target.value)}
+              >
                 {PRODUCTS.map(p => <option key={p.id} value={p.id}>{isTh ? p.nameTh : p.name} · ฿{p.price}</option>)}
               </select>
             </label>
-            <label>{isTh ? 'ตักแก้วละกี่กรัม' : 'Drained portion'}
-              <select className="block w-full bg-[#1C3223] text-white p-3 rounded-lg mt-2" value={portionGrams} onChange={e => setPortionGrams(Number(e.target.value))}>
-                {[15, 20, 25].map(g => <option key={g} value={g}>{g}{isTh ? ' กรัม' : 'g'}</option>)}
+            <label className="text-xs font-semibold uppercase tracking-wider text-white/75">
+              {isTh ? 'ตักต่อแก้ว (เนื้อไม่รวมน้ำ)' : 'Drained portion'}
+              <select
+                className="block w-full bg-[#15281C] text-white text-sm font-medium px-4 py-3 rounded-xl border border-white/12 mt-2 focus:outline-none focus:border-[#E5C378]"
+                value={portionGrams}
+                onChange={e => setPortionGrams(Number(e.target.value))}
+              >
+                {[15, 20, 25].map(g => <option key={g} value={g}>{g}{isTh ? ' กรัม / แก้ว' : 'g / cup'}</option>)}
               </select>
             </label>
           </div>
 
           {/* Slider 1: Daily Cups */}
-          <div className="mb-5 sm:mb-7 bg-white/5 p-4 sm:p-6 rounded-2xl border border-white/10">
-            <div className="flex justify-between items-baseline mb-3">
-              <label htmlFor="daily-cups" className="text-xs sm:text-base font-semibold text-white/90">
-                {isTh ? 'ขายแก้วใส่ท็อปปิ้งวันละ:' : 'Daily Boba Cups Sold:'}
+          <div className="mb-5 bg-white/[0.04] p-5 rounded-2xl border border-white/10">
+            <div className="flex justify-between items-baseline mb-3.5">
+              <label htmlFor="daily-cups" className="text-sm font-medium text-white/90">
+                {isTh ? 'จำนวนแก้วที่เพิ่มท็อปปิ้งต่อวัน' : 'Daily Boba Cups Sold'}
               </label>
-              <span className="text-xl sm:text-3xl font-bold text-[#E5C378] font-['Fraunces']">
-                {dailyCups} <span className="text-xs sm:text-sm font-normal text-white/70">{isTh ? 'แก้ว/วัน' : 'cups/day'}</span>
+              <span className="text-2xl sm:text-3xl font-bold text-[#E5C378] font-['Fraunces'] tabular-nums">
+                {dailyCups} <span className="text-xs sm:text-sm font-normal text-white/65">{isTh ? 'แก้ว/วัน' : 'cups/day'}</span>
               </span>
             </div>
-            <input 
+            <input
               id="daily-cups"
-              type="range" 
-              min="10" 
-              max="300" 
+              type="range"
+              min="10"
+              max="300"
               step="5"
-              value={dailyCups} 
+              value={dailyCups}
               onChange={(e) => setDailyCups(Number(e.target.value))}
-              className="w-full h-3 sm:h-2 bg-white/20 rounded-lg appearance-none cursor-pointer accent-[#C5A869] touch-pan-x"
+              className="bm-range w-full touch-pan-x"
             />
-            <div className="flex justify-between text-[11px] sm:text-xs text-white/50 mt-2">
+            <div className="flex justify-between text-[11px] text-white/45 mt-2 tabular-nums">
               <span>10 {isTh ? 'แก้ว' : 'cups'}</span>
               <span>150 {isTh ? 'แก้ว' : 'cups'}</span>
               <span>300 {isTh ? 'แก้ว' : 'cups'}</span>
@@ -94,25 +104,25 @@ export default function RoiCalculator({ lang }) {
           </div>
 
           {/* Control 2: Menu Upcharge */}
-          <div className="bg-white/5 p-4 sm:p-6 rounded-2xl border border-white/10">
-            <div className="flex justify-between items-baseline mb-3">
-              <div className="text-xs sm:text-base font-semibold text-white/90">
-                {isTh ? 'คิดค่าท็อปปิ้งเพิ่มแก้วละ:' : 'Menu Upcharge Price:'}
+          <div className="bg-white/[0.04] p-5 rounded-2xl border border-white/10">
+            <div className="flex justify-between items-baseline mb-3.5">
+              <div className="text-sm font-medium text-white/90">
+                {isTh ? 'ตั้งราคาท็อปปิ้งเพิ่มบนเมนู' : 'Menu Upcharge Price'}
               </div>
-              <span className="text-xl sm:text-3xl font-bold text-[#E5C378] font-['Fraunces']">
-                +{upcharge} <span className="text-xs sm:text-sm font-normal text-white/70">฿ / {isTh ? 'แก้ว' : 'cup'}</span>
+              <span className="text-2xl sm:text-3xl font-bold text-[#E5C378] font-['Fraunces'] tabular-nums">
+                +{upcharge} <span className="text-xs sm:text-sm font-normal text-white/65">฿ / {isTh ? 'แก้ว' : 'cup'}</span>
               </span>
             </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 sm:gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
               {[15, 20, 25, 30].map((val) => (
                 <button
                   key={val}
                   type="button"
                   onClick={() => setUpcharge(val)}
-                  className={`min-h-[44px] py-2.5 rounded-xl font-semibold text-sm transition-all ${
-                    upcharge === val 
-                      ? 'bg-[#C5A869] text-[#243E2C] shadow-lg scale-[1.02]' 
-                      : 'bg-white/10 text-white/80 hover:bg-white/15'
+                  className={`min-h-[44px] py-2.5 rounded-xl font-semibold text-sm transition-all tabular-nums ${
+                    upcharge === val
+                      ? 'bg-[#E5C378] text-[#1E3526] shadow-md'
+                      : 'bg-white/8 text-white/80 hover:bg-white/15 border border-white/8'
                   }`}
                 >
                   +{val} THB
@@ -124,39 +134,39 @@ export default function RoiCalculator({ lang }) {
         </div>
 
         {/* Right Column: ROI Results Display Card */}
-        <div className="lg:col-span-5 bg-[#1C3223] rounded-[24px] sm:rounded-[28px] p-6 sm:p-9 border border-[#3B6146] shadow-xl flex flex-col justify-between">
-          
+        <div className="lg:col-span-5 bg-[#15281C] rounded-[24px] p-6 sm:p-8 border border-white/10 shadow-xl flex flex-col justify-between">
+
           <div>
-            <div className="text-xs font-semibold text-white/60 uppercase tracking-wider mb-1">
-              {isTh ? 'กำไรเพิ่มจากท็อปปิ้ง' : 'Estimated Contribution'}
+            <div className="text-xs font-semibold text-white/55 uppercase tracking-wider mb-2">
+              {isTh ? 'ส่วนต่างกำไรเพิ่มจากท็อปปิ้ง' : 'Estimated Contribution'}
             </div>
-            
+
             {/* Big Monthly Number */}
-            <div className="my-3">
-              <div className="text-xs text-[#E5C378] font-medium">{isTh ? 'ต่อเดือน' : 'Monthly Contribution (30 Days)'}</div>
-              <div className="text-4xl sm:text-5xl lg:text-6xl font-bold text-white font-['Fraunces'] tracking-tight">
+            <div className="my-2">
+              <div className="text-xs text-[#E5C378] font-medium mb-1">{isTh ? 'ต่อเดือน (30 วัน)' : 'Monthly Contribution (30 Days)'}</div>
+              <div className="text-4xl sm:text-5xl font-bold text-white font-['Fraunces'] tracking-tight tabular-nums">
                 +฿{monthlyProfit.toLocaleString(isTh ? 'th-TH' : 'en-US')}
               </div>
             </div>
 
             {/* Annual Uplift */}
-            <div className="pb-4 mb-5 border-b border-white/10">
-              <span className="text-xs text-white/60">{isTh ? 'ทั้งปี: ' : 'Annual Contribution (365 Days): '}</span>
+            <div className="pb-5 mb-5 border-b border-white/10 tabular-nums">
+              <span className="text-xs text-white/55">{isTh ? 'ทั้งปี (365 วัน): ' : 'Annual Contribution (365 Days): '}</span>
               <strong className="text-sm text-[#E5C378] font-semibold">+฿{annualProfit.toLocaleString(isTh ? 'th-TH' : 'en-US')} / {isTh ? 'ปี' : 'yr'}</strong>
             </div>
 
             {/* Breakdown Metrics */}
-            <div className="space-y-3 text-xs sm:text-sm">
-              <div className="flex justify-between text-white/80">
-                <span>{isTh ? `ต้นทุนต่อแก้ว (${portionGrams} กรัม):` : `Portion Cost (${portionGrams}g):`}</span>
+            <div className="space-y-3 text-sm tabular-nums">
+              <div className="flex justify-between text-white/75">
+                <span>{isTh ? `ต้นทุนต่อแก้ว (${portionGrams} กรัม)` : `Portion Cost (${portionGrams}g)`}</span>
                 <span className="font-semibold text-white">~฿{costPerServing.toFixed(2)}</span>
               </div>
-              <div className="flex justify-between text-white/80">
-                <span>{isTh ? 'กำไรต่อแก้ว:' : 'Contribution per Cup:'}</span>
+              <div className="flex justify-between text-white/75">
+                <span>{isTh ? 'กำไรต่อแก้ว' : 'Contribution per Cup'}</span>
                 <span className="font-semibold text-[#E5C378]">{isTh ? `+฿${contributionPerCup.toFixed(2)} (${marginPercent}%)` : `+฿${contributionPerCup.toFixed(2)} (${marginPercent}% Margin)`}</span>
               </div>
-              <div className="flex justify-between text-white/80">
-                <span>{isTh ? 'ต้องสั่งเดือนละ:' : 'Estimated Order/Mo:'}</span>
+              <div className="flex justify-between text-white/75">
+                <span>{isTh ? 'ประมาณการสั่งต่อเดือน' : 'Estimated Order / Mo'}</span>
                 <span className="font-semibold text-white">~{packsNeeded} {isTh ? 'แพ็ค' : 'packs (500g)'}</span>
               </div>
             </div>
@@ -164,24 +174,22 @@ export default function RoiCalculator({ lang }) {
 
           {/* Action CTAs */}
           <div className="mt-8 pt-6 border-t border-white/10 flex flex-col gap-3">
-            <a 
+            <a
               href={lineUrl}
               data-contact-intent="quote"
-              target="_blank" 
+              target="_blank"
               rel="noopener noreferrer"
-              className="w-full py-3.5 px-6 rounded-full bg-[#06c755] hover:bg-[#05b34c] text-white font-semibold text-center text-sm sm:text-base flex items-center justify-center gap-2 shadow-lg hover:shadow-xl transition-all"
+              className="w-full py-3.5 px-6 rounded-full bg-[#E5C378] hover:bg-[#d8b463] text-[#1E3526] font-semibold text-center text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-md transition-colors"
             >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M12 2C6.48 2 2 5.92 2 10.75c0 3.32 2.15 6.22 5.38 7.68-.24.88-.86 3.19-.99 3.69 0 0-.05.21.11.31.16.1.33.02.33.02.44-.06 5.1-3.34 5.86-3.88.44.06.87.09 1.31.09 5.52 0 10-3.92 10-8.75S17.52 2 12 2z"/>
-              </svg>
+              <span className="w-2.5 h-2.5 rounded-full bg-[#06c755]" aria-hidden="true" />
               <span>{isTh ? `ทัก LINE สั่ง ${packsNeeded} แพ็ค/เดือน` : `Enquire Wholesale (${packsNeeded} packs/mo)`}</span>
             </a>
 
-            <a 
+            <a
               href={buildPath({ page: 'About us', lang })}
-              className="w-full py-3 px-6 rounded-full bg-white/10 hover:bg-white/20 text-white font-medium text-center text-xs sm:text-sm transition-colors"
+              className="w-full py-3 px-6 rounded-full bg-white/8 hover:bg-white/15 border border-white/10 text-white/90 font-medium text-center text-xs sm:text-sm transition-colors"
             >
-              {isTh ? 'หรือส่งแบบฟอร์ม' : 'Or send enquiry form'}
+              {isTh ? 'หรือส่งแบบฟอร์มสอบถาม' : 'Or send enquiry form'}
             </a>
           </div>
 

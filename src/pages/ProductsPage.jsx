@@ -1,397 +1,443 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { T } from '../constants/translations';
 import { HOME_FAQS_EN, HOME_FAQS_TH } from '../constants/faq';
 import { PRODUCTS } from '../constants/products';
+import { CUSTOMERS } from '../constants/customers';
 import { SHOPEE_URL } from '../lib/analytics';
-import { buildPath } from '../lib/routing';
+import { buildPath, handleLinkClick } from '../lib/routing';
 import ProductCard from '../components/ProductCard';
-import HeroShowroom from '../components/HeroShowroom';
 import TrustBar from '../components/TrustBar';
 
 export default function ProductsPage({ onOpen, setPage, lang }) {
   const t = T[lang];
   const isTh = lang === 'th';
-  const [burstFlavor, setBurstFlavor] = useState(null);
-
-  const handleBobaBurst = (flavorNameTh, flavorNameEn) => {
-    const label = isTh ? flavorNameTh : flavorNameEn;
-    setBurstFlavor(label);
-    setTimeout(() => {
-      setBurstFlavor(null);
-    }, 1200);
-  };
+  const barleyProduct = PRODUCTS.find((p) => p.id === 'barley') || PRODUCTS[0];
 
   const signatureRecipes = [
     {
-      title: isTh ? 'กาแฟบาร์เลย์ ไอน์ชแปนเนอร์' : 'Roasted Barley Einspänner',
-      category: isTh ? '☕ กาแฟ' : '☕ Signature Coffee',
-      pairingFlavor: isTh ? 'บาร์เลย์ (Barley)' : 'Roasted Barley',
-      desc: isTh 
-        ? 'เอสเปรสโซ 2 ช็อต วิปครีมเกลือ และมุกบาร์เลย์คั่ว เม็ดแตกตอนดื่ม' 
-        : 'Double espresso over chilled oat milk, crowned with sea salt cream and bursting roasted barley pearls.',
+      productId: 'barley',
+      title: isTh ? 'โยเกิร์ตปั่นสไปรูไรน่า มุกป๊อปข้าวบาร์เลย์' : 'Blue Spirulina Yogurt & Barley',
+      category: 'Signature Smoothie',
+      pairingFlavor: isTh ? 'มุกป๊อปข้าวบาร์เลย์' : 'Roasted Barley',
+      desc: isTh
+        ? 'โยเกิร์ตปั่นเนื้อเนียนผสมผงสาหร่ายสไปรูไรน่าสีฟ้าลายเมฆ ท็อปด้วยมุกป๊อปข้าวบาร์เลย์หอมข้าวคั่ว กัดแตกป๊อปตัดเปรี้ยวหวานลงตัว'
+        : 'Velvety Greek yogurt smoothie marbled with natural blue spirulina, layered and crowned with bursting roasted barley pearls.',
+      img: '/assets/hero-spirulina-barley.webp',
+      imgPos: 'object-[50%_48%]',
+      imgAlt: isTh ? 'โยเกิร์ตปั่นสาหร่ายสไปรูไรน่าสีฟ้า ใส่มุกป๊อปข้าวบาร์เลย์คั่ว' : 'Blue Spirulina Yogurt Smoothie with roasted barley popping boba',
       toppingCost: '~4.50฿',
-      suggestedPrice: '145฿',
+      suggestedPrice: '155฿',
       prepTime: '45s',
-      tagColor: '#8C6A2E'
     },
     {
+      productId: 'osmanthus',
       title: isTh ? 'ชาหอมหมื่นลี้ โซดายูซุ' : 'Osmanthus Blossom Yuzu Fizz',
-      category: isTh ? '🌸 ชาโซดา' : '🌸 Craft Tea & Soda',
-      pairingFlavor: isTh ? 'บุกหอมหมื่นลี้ (Osmanthus Konjac)' : 'Osmanthus Konjac',
-      desc: isTh 
-        ? 'ชามะลิโคลด์บริว ไซรัปยูซุ โซดา และบุกหอมหมื่นลี้'
-        : 'Cold brew jasmine green tea with artisan yuzu soda, crowned with fragrant osmanthus konjac.',
+      category: isTh ? 'Craft Tea & Soda' : 'Craft Tea & Soda',
+      pairingFlavor: isTh ? 'บุกหอมหมื่นลี้' : 'Osmanthus Konjac',
+      desc: isTh
+        ? 'ชามะลิโคลด์บริว ไซรัปยูซุ ซ่าโซดา และบุกหอมหมื่นลี้เคี้ยวหนึบ หอมกลิ่นดอกไม้ปลายจมูก'
+        : 'Cold-brew jasmine tea with bright yuzu soda, finished with fragrant golden osmanthus konjac pearls.',
+      img: '/assets/recipe-osmanthus-yuzu.webp',
+      imgAlt: isTh ? 'ชาหอมหมื่นลี้ โซดายูซุ ใส่บุกหอมหมื่นลี้' : 'Osmanthus Blossom Yuzu Fizz with golden konjac pearls',
       toppingCost: '~4.50฿',
       suggestedPrice: '125฿',
       prepTime: '30s',
-      tagColor: '#3B6146'
     },
     {
+      productId: 'cheese',
       title: isTh ? 'มัทฉะ สตรอว์เบอร์รี โมจิโยเกิร์ต' : 'Moji Yogurt Strawberry Matcha',
-      category: isTh ? '🍓 มัทฉะ' : '🍓 Layered Latte & Dessert',
-      pairingFlavor: isTh ? 'โมจิโยเกิร์ต (Moji Yogurt)' : 'Moji Yogurt',
-      desc: isTh 
-        ? 'ซอสสตรอว์เบอร์รี นม มัทฉะ และมุกโมจิโยเกิร์ตเปรี้ยวหวาน' 
-        : 'Artisan strawberry compote layered with fresh milk, ceremonial matcha, and rich moji-yogurt pearls.',
+      category: isTh ? 'Layered Matcha' : 'Layered Latte & Dessert',
+      pairingFlavor: isTh ? 'โมจิโยเกิร์ต' : 'Moji Yogurt',
+      desc: isTh
+        ? 'ซอสสตรอว์เบอร์รีโฮมเมด นมสด มัทฉะตีฟอง และมุกโมจิโยเกิร์ตซอสเปรี้ยวอมหวานตัดเข้มลงตัว'
+        : 'Artisan strawberry compote layered with chilled milk, ceremonial matcha, and creamy moji-yogurt pearls.',
+      img: '/assets/recipe-moji-matcha.webp',
+      imgAlt: isTh ? 'มัทฉะ สตรอว์เบอร์รี ใส่มุกโมจิโยเกิร์ต' : 'Layered Strawberry Matcha Latte with Moji Yogurt popping pearls',
       toppingCost: '~6.00฿',
       suggestedPrice: '165฿',
       prepTime: '60s',
-      tagColor: '#A3283B'
     },
   ];
 
+  const scrollToCatalog = () => {
+    const el = document.getElementById('catalog-section');
+    if (el) {
+      el.scrollIntoView({
+        behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+      });
+    }
+  };
+
   return (
-    <div className="relative w-full min-h-screen bg-[#FAF6EF] text-[#2B241E] overflow-hidden font-['Inter']">
+    <div className="relative w-full min-h-screen bg-[#FAF6EF] text-[#2B241E]">
 
-      {/* Pop Sensory Notification Toast */}
-      {burstFlavor && (
-        <div
-          className="fixed top-24 left-1/2 -translate-x-1/2 z-50 px-5 py-2.5 rounded-full bg-[#243E2C] text-[#E5C378] text-sm font-semibold shadow-2xl border border-[#C5A869]/40 flex items-center gap-2 pointer-events-none"
-        >
-          <span className="w-2.5 h-2.5 rounded-full bg-[#C5A869] animate-ping" />
-          <span>✨ {isTh ? `แตกแล้ว: ${burstFlavor}` : `Sensory Burst: ${burstFlavor}!`}</span>
-        </div>
-      )}
+      {/* Split Editorial Hero — Roasted Barley Showcase */}
+      <section className="relative max-w-[1360px] mx-auto px-6 pt-8 pb-16 sm:pt-12 sm:pb-20 lg:px-12 lg:pt-14 lg:pb-24">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
 
-      {/* Atmospheric Japanese Zen Fluid & 3D Boba Motion Canvas */}
-      <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">
-        
-        {/* Radiant Matcha & Amber Liquid Gradient Meshes */}
-        <div className="bm-mesh-drift absolute top-[-120px] right-[-100px] w-[700px] h-[700px] rounded-full bg-[#3B6146]/16 blur-[120px]" />
-        <div className="bm-mesh-drift absolute top-[160px] left-[-140px] w-[620px] h-[620px] rounded-full bg-[#C5A869]/20 blur-[110px]" style={{ animationDelay: '-4s' }} />
-        <div className="bm-mesh-drift absolute bottom-[-80px] left-[30%] w-[680px] h-[480px] rounded-full bg-[#E9EFE4]/80 blur-[100px]" style={{ animationDelay: '-2s' }} />
+          {/* Left Column: Editorial Copy & Clean Actions */}
+          <div className="lg:col-span-6 flex flex-col items-start text-left">
+            <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#3B6146] mb-5">
+              <span className="w-6 h-px bg-[#3B6146]" aria-hidden="true" />
+              <span>{isTh ? 'ขายส่งท็อปปิ้งเครื่องดื่ม · สต็อกพร้อมส่งกรุงเทพฯ' : 'Specialty Beverage Toppings · Bangkok Stock'}</span>
+            </div>
 
-        {/* 18+ High-Velocity 3D Specular Popping Boba Pearls (6 Menu Flavors) */}
-        <div className="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
-          
-          {/* 1. Barley Boba (Roasted Golden Amber) */}
-          <span 
-            onClick={() => handleBobaBurst('บาร์เลย์อบหอม', 'Roasted Barley')}
-            className="bm-boba-3d bm-float-fast-1 pointer-events-auto active:scale-90" 
-            title="Click to burst Barley Boba!"
-            style={{ 
-              top: '14%', left: '8%', width: 52, height: 52, 
-              background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, rgba(245,200,110,0.98) 40%, rgba(185,125,35,0.95) 75%, rgba(95,50,10,0.98) 100%)', 
-              boxShadow: '0 14px 32px rgba(185,125,35,0.45), inset 0 3px 6px rgba(255,255,255,0.9), inset 0 -3px 6px rgba(0,0,0,0.2)' 
-            }} 
-          />
+            {/* Headline is visible in prerendered HTML. Preserve exact Thai SEO keywords. */}
+            <h1 className="font-['Fraunces'] text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#2B241E] mb-6 text-balance">
+              {t.heroTitle[0]}
+              <span className={`text-[#3B6146] whitespace-nowrap ${isTh ? 'font-semibold' : 'italic font-normal'}`}>{t.heroTitle[1]}</span>
+              {t.heroTitle[2]}
+            </h1>
 
-          {/* 2. Oat Boba (Silky Plant Cream Ivory) */}
-          <span 
-            onClick={() => handleBobaBurst('โอ๊ตนุ่มละมุน', 'Silky Oat')}
-            className="bm-boba-3d bm-float-fast-2 pointer-events-auto active:scale-90" 
-            title="Click to burst Oat Boba!"
-            style={{ 
-              top: '22%', right: '8%', width: 56, height: 56, 
-              background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, rgba(255,245,225,0.98) 42%, rgba(220,195,150,0.95) 76%, rgba(135,105,65,0.98) 100%)', 
-              boxShadow: '0 14px 32px rgba(180,150,100,0.35), inset 0 3px 6px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(0,0,0,0.15)' 
-            }} 
-          />
-
-          {/* 3. Red Bean Boba (Ruby Adzuki) */}
-          <span 
-            onClick={() => handleBobaBurst('ถั่วแดงคลาสสิก', 'Heritage Red Bean')}
-            className="bm-boba-3d bm-float-fast-3 pointer-events-auto active:scale-90" 
-            title="Click to burst Red Bean Boba!"
-            style={{ 
-              top: '62%', left: '7%', width: 46, height: 46, 
-              background: 'radial-gradient(circle at 28% 26%, #ffffff 10%, rgba(230,100,120,0.98) 38%, rgba(150,30,45,0.95) 74%, rgba(65,10,18,0.98) 100%)', 
-              boxShadow: '0 12px 28px rgba(150,30,45,0.4), inset 0 3px 6px rgba(255,255,255,0.9), inset 0 -3px 6px rgba(0,0,0,0.25)' 
-            }} 
-          />
-
-          {/* 4. Clear pearl (decorative; not a current SKU) */}
-          <span 
-            onClick={() => handleBobaBurst('มุกใสกรอบ', 'Crisp pearl')}
-            className="bm-boba-3d bm-float-fast-4 pointer-events-auto active:scale-90" 
-            title="Click to burst a popping pearl!"
-            style={{ 
-              top: '68%', right: '8%', width: 48, height: 48, 
-              background: 'radial-gradient(circle at 28% 26%, #ffffff 16%, rgba(235,248,252,0.98) 46%, rgba(175,220,230,0.92) 76%, rgba(80,135,150,0.95) 100%)', 
-              boxShadow: '0 12px 28px rgba(80,135,150,0.35), inset 0 3px 6px rgba(255,255,255,0.95), inset 0 -3px 6px rgba(0,0,0,0.15)' 
-            }} 
-          />
-
-          {/* 5. Moji Yogurt Boba (Velvet Cream Gold) */}
-          <span 
-            onClick={() => handleBobaBurst('โมจิโยเกิร์ตเข้มข้น', 'Rich Moji Yogurt')}
-            className="bm-boba-3d bm-float-fast-1 pointer-events-auto active:scale-90" 
-            title="Click to burst Moji Yogurt Boba!"
-            style={{ 
-              top: '32%', left: '16%', width: 38, height: 38, animationDelay: '-2s', 
-              background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, rgba(255,250,230,0.98) 42%, rgba(245,215,130,0.95) 76%, rgba(160,120,35,0.98) 100%)', 
-              boxShadow: '0 10px 24px rgba(210,165,60,0.38), inset 0 2px 5px rgba(255,255,255,0.9)' 
-            }} 
-          />
-
-          {/* 6. Osmanthus Boba (Gold Blossom Nectar) */}
-          <span 
-            onClick={() => handleBobaBurst('ดอกหอมหมื่นลี้สีทอง', 'Sweet Osmanthus')}
-            className="bm-boba-3d bm-float-fast-2 pointer-events-auto active:scale-90" 
-            title="Click to burst Osmanthus Boba!"
-            style={{ 
-              top: '38%', right: '15%', width: 42, height: 42, animationDelay: '-3.5s', 
-              background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, rgba(255,230,100,0.98) 40%, rgba(240,175,20,0.95) 74%, rgba(145,90,5,0.98) 100%)', 
-              boxShadow: '0 10px 26px rgba(240,175,20,0.42), inset 0 2px 5px rgba(255,255,255,0.92)' 
-            }} 
-          />
-
-          {/* Secondary Swarm of 3D Boba (desktop only to keep mobile compositing light) */}
-          <span onClick={() => handleBobaBurst('บาร์เลย์', 'Barley')} className="hidden md:block bm-boba-3d bm-float-fast-3 pointer-events-auto" style={{ top: '8%', left: '32%', width: 26, height: 26, animationDelay: '-1s', background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, #FAD790 40%, #D49838 75%, #7A4B12 100%)', boxShadow: '0 6px 16px rgba(185,125,35,0.35)' }} />
-          <span onClick={() => handleBobaBurst('โอ๊ต', 'Oat')} className="hidden md:block bm-boba-3d bm-float-fast-4 pointer-events-auto" style={{ top: '16%', right: '28%', width: 28, height: 28, animationDelay: '-4s', background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, #FFF3DC 42%, #E3CCA2 76%, #9E7D52 100%)', boxShadow: '0 6px 16px rgba(180,150,100,0.3)' }} />
-          <span onClick={() => handleBobaBurst('ถั่วแดง', 'Red Bean')} className="hidden md:block bm-boba-3d bm-float-fast-1 pointer-events-auto" style={{ top: '80%', left: '22%', width: 32, height: 32, animationDelay: '-5s', background: 'radial-gradient(circle at 28% 26%, #ffffff 10%, #E57385 38%, #A3283B 74%, #540D18 100%)', boxShadow: '0 8px 18px rgba(150,30,45,0.35)' }} />
-          <span onClick={() => handleBobaBurst('มุกใส', 'Clear pearl')} className="hidden md:block bm-boba-3d bm-float-fast-2 pointer-events-auto" style={{ top: '84%', right: '20%', width: 30, height: 30, animationDelay: '-1.5s', background: 'radial-gradient(circle at 28% 26%, #ffffff 16%, #EAF5F8 46%, #B8DFE6 76%, #6A9EAA 100%)', boxShadow: '0 8px 18px rgba(80,135,150,0.3)' }} />
-          <span onClick={() => handleBobaBurst('โมจิโยเกิร์ต', 'Moji Yogurt')} className="hidden md:block bm-boba-3d bm-float-fast-3 pointer-events-auto" style={{ top: '48%', left: '4%', width: 24, height: 24, animationDelay: '-3s', background: 'radial-gradient(circle at 28% 26%, #ffffff 14%, #FFF9E6 42%, #F5DFA0 76%, #B89035 100%)', boxShadow: '0 6px 14px rgba(210,165,60,0.3)' }} />
-          <span onClick={() => handleBobaBurst('หอมหมื่นลี้', 'Osmanthus')} className="hidden md:block bm-boba-3d bm-float-fast-4 pointer-events-auto" style={{ top: '54%', right: '4%', width: 28, height: 28, animationDelay: '-6s', background: 'radial-gradient(circle at 28% 26%, #ffffff 12%, #FFE885 40%, #F5B82A 74%, #A86B08 100%)', boxShadow: '0 8px 18px rgba(240,175,20,0.35)' }} />
-        </div>
-      </div>
-
-      {/* Hero Section */}
-      <section className="relative z-10 max-w-[1360px] mx-auto px-6 pt-3 pb-16 md:pt-4 md:pb-20 lg:px-12">
-        <div className="flex flex-col items-center text-center max-w-[960px] mx-auto">
-          
-          {/* Eyebrow Pill */}
-          <div
-            className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-[#E9EFE4] border border-[#3B6146]/20 text-[#243E2C] text-xs md:text-sm font-semibold tracking-wider uppercase mb-5"
-          >
-            <span className="w-2 h-2 rounded-full bg-[#3B6146] animate-pulse"></span>
-            <span>{isTh ? 'ขายส่งท็อปปิ้งเครื่องดื่มและของหวาน' : 'Premium Beverage & Dessert Wholesale'}</span>
-          </div>
-
-          {/* Headline is visible in the prerendered HTML. Do not start it at opacity 0. */}
-          <h1 className="font-['Fraunces'] text-4xl sm:text-5xl md:text-6xl lg:text-[4.25rem] font-semibold leading-[1.12] tracking-[-0.025em] text-[#2B241E] mb-6 text-balance">
-            {t.heroTitle[0]}
-            <span className="relative inline-block">
-              <span className="relative z-10 italic font-normal text-[#3B6146] font-['Fraunces']">{t.heroTitle[1]}</span>
-              <svg className="absolute -bottom-2 left-0 w-full h-[14px] text-[#C5A869]/60 -z-10" viewBox="0 0 200 14" preserveAspectRatio="none" fill="none">
-                <path d="M4 10C60 3 140 3 196 10" stroke="currentColor" strokeWidth="6" strokeLinecap="round" />
-              </svg>
-            </span>
-            {t.heroTitle[2]}
-          </h1>
-
-          {isTh && <p className="text-base text-[#5C5248] mb-3">{t.heroAlias}</p>}
-          {isTh && <p className="bm-hero-tagline">{t.heroSub}</p>}
-        </div>
-
-          <HeroShowroom lang={lang} onOpen={onOpen} />
-
-        <div className="flex flex-col items-center text-center max-w-[960px] mx-auto">
-          {!isTh && (
-            <p className="text-lg md:text-xl text-[#5C5248] mb-10 font-normal leading-relaxed max-w-[680px]">
-              {t.heroSub}
+            <p className="text-base sm:text-lg text-[#5C5248] leading-relaxed max-w-[52ch] mb-3">
+              {isTh ? t.heroAlias : t.heroSub}
             </p>
-          )}
 
-          {/* Unit Economics Highlight Pills */}
-          <div
-            className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-10"
-          >
-            <div className="px-4 py-2 rounded-full bg-white border border-[#2B241E]/10 shadow-sm text-xs md:text-sm font-semibold text-[#2B241E] flex items-center gap-2">
-              <span className="text-[#3B6146] font-bold">~4.50 THB</span>
-              <span className="text-[#7A6E63]">{isTh ? '/ ที่เสิร์ฟ' : '/ serving'}</span>
-            </div>
-            <div className="px-4 py-2 rounded-full bg-white border border-[#2B241E]/10 shadow-sm text-xs md:text-sm font-semibold text-[#2B241E] flex items-center gap-2">
-              <span className="text-[#3B6146] font-bold">90–120 THB</span>
-              <span className="text-[#7A6E63]">{isTh ? '/ แพ็ค (500g)' : '/ pack (500g)'}</span>
-            </div>
-            <div className="px-4 py-2 rounded-full bg-white border border-[#2B241E]/10 shadow-sm text-xs md:text-sm font-semibold text-[#2B241E] flex items-center gap-2">
-              <span className="w-2 h-2 rounded-full bg-[#C5A869]"></span>
-              <span className="text-[#7A6E63]">{isTh ? 'ก่อนเปิด: 12 เดือนนับจากวันผลิต ที่อุณหภูมิห้อง' : 'Unopened: 12 months from manufacture · Room temperature'}</span>
-            </div>
-          </div>
+            {isTh && (
+              <p className="text-base sm:text-lg font-medium text-[#243E2C] mb-8">
+                {t.heroSub}
+              </p>
+            )}
 
-          {/* Hero CTAs */}
-          <div
-            className="flex flex-wrap items-center justify-center gap-4"
-          >
-            <button 
-              onClick={() => {
-                const el = document.getElementById('catalog-section');
-                if (el) el.scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' });
-              }}
-              className="px-8 py-4 bg-[#3B6146] text-white font-semibold text-sm rounded-full transition-all hover:bg-[#243E2C] shadow-[0_8px_24px_rgba(59,97,70,0.28)] hover:shadow-[0_12px_32px_rgba(59,97,70,0.36)] hover:translate-y-[-1px] flex items-center gap-2"
-            >
-              <span>{t.heroCta1}</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </button>
-            
+            {/* Compact Hairline Economics Strip */}
+            <div className={`grid grid-cols-3 gap-4 sm:gap-6 w-full max-w-[520px] py-5 border-y border-[#2B241E]/12 mb-8 ${!isTh ? 'mt-4' : ''}`}>
+              <div>
+                <div className="font-['Fraunces'] text-xl sm:text-2xl font-semibold text-[#243E2C] tabular-nums">~4.50฿</div>
+                <div className="text-xs text-[#6E6257] mt-0.5">{isTh ? 'ต้นทุน / แก้ว' : 'Cost / serving'}</div>
+              </div>
+              <div className="border-l border-[#2B241E]/10 pl-4 sm:pl-6">
+                <div className="font-['Fraunces'] text-xl sm:text-2xl font-semibold text-[#243E2C] tabular-nums">90–120฿</div>
+                <div className="text-xs text-[#6E6257] mt-0.5">{isTh ? 'แพ็ค 500 กรัม' : 'Per 500g pack'}</div>
+              </div>
+              <div className="border-l border-[#2B241E]/10 pl-4 sm:pl-6">
+                <div className="font-['Fraunces'] text-xl sm:text-2xl font-semibold text-[#243E2C] tabular-nums">{isTh ? '12 เดือน' : '12 Mo'}</div>
+                <div className="text-xs text-[#6E6257] mt-0.5">{isTh ? 'เก็บอุณหภูมิห้อง' : 'Unopened ambient'}</div>
+              </div>
+            </div>
+
+            {/* 2 Primary Cohesive CTAs */}
+            <div className="flex flex-wrap items-center gap-3.5 mb-5">
+              <button
+                type="button"
+                onClick={scrollToCatalog}
+                className="px-7 py-3.5 bg-[#243E2C] text-[#FAF6EF] font-semibold text-sm rounded-full hover:bg-[#3B6146] transition-colors shadow-[0_8px_24px_rgba(36,62,44,0.22)] inline-flex items-center gap-2 cursor-pointer"
+              >
+                <span>{t.heroCta1}</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7" />
+                </svg>
+              </button>
+
+              <a
+                href="mailto:Blessme.team@gmail.com?subject=Sample%20Request"
+                data-contact-intent="sample"
+                className="px-7 py-3.5 bg-white border border-[#2B241E]/18 text-[#2B241E] font-semibold text-sm rounded-full hover:border-[#243E2C] hover:bg-[#F5EFE6] transition-colors inline-flex items-center gap-2"
+              >
+                <span>{t.heroCta2}</span>
+              </a>
+            </div>
+
+            {/* Subtle Retail Shopee Link (keeps hero palette calm) */}
             <a
               href={SHOPEE_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-8 py-4 bg-white border border-[#2B241E]/12 text-[#2B241E] font-semibold text-sm rounded-full hover:bg-white hover:border-[#EE4D2D] transition-all shadow-sm hover:shadow-md flex items-center gap-2"
+              className="inline-flex items-center gap-2 text-xs sm:text-sm font-medium text-[#5C5248] hover:text-[#243E2C] transition-colors group"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="#EE4D2D">
-                <path d="M7 7V6a5 5 0 0 1 10 0v1h2.2a1 1 0 0 1 1 .9l1 12a1 1 0 0 1-1 1.1H3.8a1 1 0 0 1-1-1.1l1-12a1 1 0 0 1 1-.9H7zm2 0h6V6a3 3 0 0 0-6 0v1z"/>
-              </svg>
-              <span>{t.heroShopee}</span>
+              <span className="w-2 h-2 rounded-full bg-[#EE4D2D]" aria-hidden="true" />
+              <span className="underline underline-offset-4 decoration-[#2B241E]/25 group-hover:decoration-[#243E2C]">
+                {t.heroShopee}
+              </span>
+              <span aria-hidden="true">→</span>
             </a>
+          </div>
 
-            <a 
-              href="mailto:Blessme.team@gmail.com?subject=Sample%20Request"
-              data-contact-intent="sample"
-              className="px-8 py-4 bg-white border border-[#2B241E]/12 text-[#2B241E] font-semibold text-sm rounded-full hover:bg-white hover:border-[#3B6146] transition-all shadow-sm hover:shadow-md flex items-center gap-2"
+          {/* Right Column: Appetizing Roasted Barley Popping Boba Editorial Photograph */}
+          <div className="lg:col-span-6 relative">
+            <div className="rounded-[28px] overflow-hidden border border-[#2B241E]/10 shadow-[0_28px_70px_rgba(43,36,30,0.12)] bg-white">
+              <div className="relative bg-[#EDE4D5] aspect-[4/4.3] sm:aspect-[4/4.4] max-h-[540px] w-full overflow-hidden">
+                <img
+                  src="/assets/hero-spirulina-barley.webp"
+                  alt={isTh ? 'โยเกิร์ตปั่นสาหร่ายสไปรูไรน่าสีฟ้า ใส่มุกป๊อปข้าวบาร์เลย์คั่วและช้อนไม้ตักมุก' : 'Blue Spirulina Yogurt Smoothie layered and topped with golden roasted barley popping boba and wooden tasting spoon'}
+                  width="864"
+                  height="1152"
+                  loading="eager"
+                  decoding="async"
+                  fetchpriority="high"
+                  className="w-full h-full object-cover object-[50%_68%]"
+                />
+              </div>
+
+              {/* Clean Docked Signature Barley Bar (zero overlap over the wooden spoon & pearls) */}
+              <a
+                href={buildPath({ page: 'Products', productId: barleyProduct.id, lang })}
+                onClick={(e) => handleLinkClick(e, () => onOpen(barleyProduct))}
+                className="group p-4 sm:px-5 sm:py-4 bg-white hover:bg-[#FAF6EF] border-t border-[#2B241E]/8 flex items-center gap-3.5 sm:gap-4 transition-colors"
+              >
+                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#2B241E]/10 bg-[#EDE4D5]">
+                  <picture>
+                    <source srcSet="/assets/products/barley-360.webp" type="image/webp" />
+                    <img
+                      src="/assets/products/barley.png"
+                      alt={isTh ? 'ซองมุกป๊อปข้าวบาร์เลย์ เบลสมี 500 กรัม' : 'BlessMe Barley Popping Boba 500g pack'}
+                      width="360"
+                      height="360"
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                    />
+                  </picture>
+                </div>
+                <div className="min-w-0 flex-1">
+                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#3B6146]">
+                    {isTh ? 'Signature · ขายดีอันดับ 1' : 'Signature · Best Seller'}
+                  </div>
+                  <div className="text-sm sm:text-base font-semibold text-[#2B241E] truncate">
+                    {isTh ? 'มุกป๊อปข้าวบาร์เลย์ (Barley)' : 'Roasted Barley Popping Boba'}
+                  </div>
+                  <div className="text-xs text-[#5C5248] truncate">
+                    {isTh ? 'หอมข้าวคั่ว กัดแตกป๊อป · ฿90 / แพ็ค 500g' : 'Toasty nutty aroma · ฿90 / 500g pack'}
+                  </div>
+                </div>
+                <div className="w-9 h-9 rounded-full bg-[#243E2C] text-[#FAF6EF] flex items-center justify-center shrink-0 group-hover:bg-[#3B6146] transition-colors">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7" />
+                  </svg>
+                </div>
+              </a>
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* Real B2B Customer & Distributor Trust Strip */}
+      <section className="w-full bg-[#F2EBE0] border-y border-[#2B241E]/8 py-10" aria-label={isTh ? 'ร้านค้าและตัวแทนจำหน่าย' : 'Our distributors and customers'}>
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6">
+            <div className="shrink-0 max-w-[280px]">
+              <div className="text-xs font-semibold tracking-[0.14em] uppercase text-[#3B6146] mb-1">
+                {isTh ? 'ร้านค้าและตัวแทนทั่วไทย' : 'Wholesale Partners'}
+              </div>
+              <p className="text-sm text-[#5C5248] leading-snug">
+                {isTh ? 'มีวางจำหน่ายในร้านวัตถุดิบเบเกอรีและเครื่องดื่มชั้นนำ' : 'Stocked by leading bakery & café suppliers in Thailand.'}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 flex-1 max-w-[780px]">
+              {CUSTOMERS.map((c) => (
+                <a
+                  key={c.id}
+                  href={buildPath({ page: 'Customers', lang })}
+                  onClick={(e) => handleLinkClick(e, () => setPage('Customers'))}
+                  className="bg-white/85 hover:bg-white border border-[#2B241E]/8 rounded-2xl px-4 py-3 flex items-center gap-3 transition-all hover:shadow-sm"
+                >
+                  <picture className="w-10 h-10 shrink-0 flex items-center justify-center">
+                    <source srcSet={c.logo} type="image/webp" />
+                    <img
+                      src={c.logoFallback}
+                      alt={isTh ? c.nameTh : c.nameEn}
+                      width={c.logoWidth}
+                      height={c.logoHeight}
+                      loading="lazy"
+                      decoding="async"
+                      className="max-w-full max-h-full w-auto h-auto object-contain rounded-md"
+                    />
+                  </picture>
+                  <div className="min-w-0">
+                    <div className="text-xs font-semibold text-[#2B241E] truncate">{isTh ? c.nameTh : c.nameEn}</div>
+                    <div className="text-[11px] text-[#7A6E63] truncate">{isTh ? c.provinceTh : c.provinceEn}</div>
+                  </div>
+                </a>
+              ))}
+            </div>
+
+            <a
+              href={buildPath({ page: 'Customers', lang })}
+              onClick={(e) => handleLinkClick(e, () => setPage('Customers'))}
+              className="text-xs sm:text-sm font-semibold text-[#243E2C] hover:text-[#3B6146] underline underline-offset-4 shrink-0"
             >
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true">
-                <rect x="3" y="5" width="18" height="14" rx="2" />
-                <path d="m3 6 9 7 9-7" />
-              </svg>
-              <span>{t.heroCta2} (Email)</span>
+              {isTh ? 'ดูร้านตัวแทนทั้งหมด →' : 'See all stockists →'}
             </a>
           </div>
         </div>
       </section>
 
-      {/* Product Catalog Section */}
-      <section id="catalog-section" className="relative z-10 max-w-[1360px] mx-auto px-6 py-20 lg:px-12 border-t border-[#2B241E]/8">
-        
-        {/* Section Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
+      {/* Product Catalog Section — Single Authoritative 6-Flavor Showcase */}
+      <section id="catalog-section" className="relative z-10 max-w-[1360px] mx-auto px-6 py-20 lg:px-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
           <div>
-            <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] uppercase text-[#3B6146] mb-3">
-              <span className="w-5 h-px bg-[#3B6146]"></span>
+            <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#3B6146] mb-3">
+              <span className="w-5 h-px bg-[#3B6146]" aria-hidden="true" />
               <span>{t.productRange}</span>
             </div>
-            <h2 className="font-['Fraunces'] text-4xl sm:text-5xl md:text-6xl font-semibold tracking-[-0.02em] text-[#2B241E]">
+            <h2 className="font-['Fraunces'] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-[-0.02em] text-[#2B241E]">
               {t.sixFlavors}
             </h2>
-            <a className="inline-block mt-3 text-[#3B6146] underline" href={buildPath({ page: 'Catalogue', lang })}>
+            <a
+              className="inline-flex items-center gap-1.5 mt-3 text-sm font-medium text-[#3B6146] underline underline-offset-4 hover:text-[#243E2C]"
+              href={buildPath({ page: 'Catalogue', lang })}
+              onClick={(e) => handleLinkClick(e, () => setPage('Catalogue'))}
+            >
               {isTh ? 'มุกป๊อป ขายส่ง ทุกรส' : 'All popping boba in stock'}
             </a>
           </div>
-          <p className="font-['Fraunces'] text-base md:text-lg text-[#5C5248] italic max-w-[340px] md:text-right leading-relaxed">
+          <p className="text-base text-[#5C5248] max-w-[380px] md:text-right leading-relaxed">
             {t.productSub}
           </p>
         </div>
 
-        {/* 6 Boba Product Cards Grid */}
+        {/* 6 Full-Bleed Product Cards Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
           {PRODUCTS.map((p, i) => (
-            <ProductCard 
-              key={p.id} 
-              product={p} 
-              blessed={i === 0} 
-              onClick={() => onOpen(p)} 
-              lang={lang} 
-              index={i} 
+            <ProductCard
+              key={p.id}
+              product={p}
+              blessed={i === 0}
+              onClick={() => onOpen(p)}
+              lang={lang}
             />
           ))}
         </div>
       </section>
 
-      {/* Signature Beverage Recipe & Pairing Showcase for Cafés */}
-      <section className="relative z-10 max-w-[1360px] mx-auto px-6 py-20 lg:px-12 border-t border-[#2B241E]/8">
-        
-        {/* Header */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-6">
-          <div>
-            <div className="inline-flex items-center gap-2.5 text-xs font-bold tracking-[0.16em] uppercase text-[#8C6A2E] mb-3">
-              <span className="w-5 h-px bg-[#8C6A2E]"></span>
-              <span>{isTh ? 'ไอเดียใส่เมนู' : 'SIGNATURE PAIRING CONCEPTS'}</span>
+      {/* Photo-First Signature Beverage Recipe & Pairing Showcase */}
+      <section className="relative z-10 w-full bg-[#F4EDE2] border-t border-[#2B241E]/8 py-20">
+        <div className="max-w-[1360px] mx-auto px-6 lg:px-12">
+          <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
+            <div>
+              <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#8C6A2E] mb-3">
+                <span className="w-5 h-px bg-[#8C6A2E]" aria-hidden="true" />
+                <span>{isTh ? 'ไอเดียต่อยอดเมนูร้าน' : 'SIGNATURE PAIRING CONCEPTS'}</span>
+              </div>
+              <h2 className="font-['Fraunces'] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#2B241E]">
+                {isTh ? 'ตัวอย่างเมนูที่ใช้ท็อปปิ้งนี้' : 'Inspire Your Baristas. Captivate Your Guests.'}
+              </h2>
             </div>
-            <h2 className="font-['Fraunces'] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#2B241E]">
-              {isTh ? 'ตัวอย่างเมนูที่ใช้ท็อปปิ้งนี้' : 'Inspire Your Baristas. Captivate Your Guests.'}
-            </h2>
+            <p className="text-sm sm:text-base text-[#5C5248] max-w-[400px] md:text-right leading-relaxed">
+              {isTh
+                ? 'ไม่ต้องต้ม ตักใส่แก้วได้เลย เปลี่ยนกาแฟและชาธรรมดาให้บวกเพิ่มบนเมนูได้ 20–35 บาท'
+                : 'Zero kitchen prep required. Turn everyday lattes, teas, and bingsu into high-margin signature drinks.'}
+            </p>
           </div>
-          <p className="text-sm sm:text-base text-[#5C5248] max-w-[400px] md:text-right leading-relaxed font-normal">
-            {isTh 
-              ? 'ไม่ต้องต้ม ตักใส่แก้วได้เลย ร้านบวกเพิ่มบนเมนูได้ 20–35 บาท' 
-              : 'Zero kitchen prep required. Turn ordinary lattes, teas, and bingsu into high-ticket signature items.'}
-          </p>
-        </div>
 
-        {/* 3 Recipe Inspiration Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
-          {signatureRecipes.map((recipe, idx) => (
-            <div
-              key={idx}
-              className="bg-white rounded-[24px] p-7 sm:p-8 border border-[#2B241E]/8 shadow-[0_4px_20px_rgba(43,36,30,0.04)] hover:shadow-[0_16px_36px_rgba(59,97,70,0.08)] hover:border-[#3B6146]/30 transition-all duration-300 flex flex-col justify-between"
-            >
-              <div>
-                {/* Category Pill */}
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs font-semibold text-[#8C6A2E] bg-[#F8F4EA] px-3 py-1 rounded-full border border-[#C5A869]/30">
-                    {recipe.category}
-                  </span>
-                  <span className="text-xs font-bold text-[#3B6146] bg-[#E9EFE4] px-2.5 py-0.5 rounded-full">
-                    {recipe.prepTime} {isTh ? 'เสร็จ' : 'prep'}
-                  </span>
-                </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+            {signatureRecipes.map((recipe) => {
+              const linkedProduct = PRODUCTS.find((p) => p.id === recipe.productId);
+              return (
+                <article
+                  key={recipe.productId}
+                  className="group bg-white rounded-[24px] overflow-hidden border border-[#2B241E]/8 shadow-[0_2px_16px_rgba(43,36,30,0.04)] hover:shadow-[0_18px_40px_rgba(43,36,30,0.10)] transition-all duration-300 flex flex-col"
+                >
+                  {/* Real Appetizing Café Drink Photo */}
+                  <div className="relative w-full aspect-[4/3] bg-[#E9E0D2] overflow-hidden">
+                    <img
+                      src={recipe.img}
+                      alt={recipe.imgAlt}
+                      width="800"
+                      height="600"
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${recipe.imgPos || 'object-center'} group-hover:scale-[1.04] transition-transform duration-500 ease-out`}
+                    />
+                    <div className="absolute top-3.5 left-3.5 px-3 py-1 rounded-full bg-white/92 backdrop-blur-md text-[11px] font-semibold tracking-wider uppercase text-[#2B241E] shadow-xs">
+                      {recipe.category}
+                    </div>
+                    <div className="absolute top-3.5 right-3.5 px-2.5 py-1 rounded-full bg-[#243E2C]/90 backdrop-blur-md text-[11px] font-semibold text-[#F3E2BA] tabular-nums">
+                      {recipe.prepTime} {isTh ? 'เสิร์ฟ' : 'prep'}
+                    </div>
+                  </div>
 
-                {/* Recipe Title */}
-                <h3 className="font-['Fraunces'] text-2xl font-semibold text-[#2B241E] mb-2 leading-snug">
-                  {recipe.title}
-                </h3>
+                  {/* Recipe Details */}
+                  <div className="p-6 sm:p-7 flex flex-col flex-1 justify-between">
+                    <div>
+                      <h3 className="font-['Fraunces'] text-xl sm:text-2xl font-semibold text-[#2B241E] mb-1.5 leading-snug">
+                        {recipe.title}
+                      </h3>
 
-                {/* Pairing Badge */}
-                <div className="text-xs font-medium text-[#7A6E63] mb-4">
-                  {isTh ? 'ใช้ท็อปปิ้ง:' : 'Paired with:'} <strong className="text-[#3B6146]">{recipe.pairingFlavor}</strong>
-                </div>
+                      {linkedProduct && (
+                        <a
+                          href={buildPath({ page: 'Products', productId: linkedProduct.id, lang })}
+                          onClick={(e) => handleLinkClick(e, () => onOpen(linkedProduct))}
+                          className="inline-block text-xs font-semibold text-[#3B6146] hover:underline mb-3"
+                        >
+                          {isTh ? 'ใช้ท็อปปิ้ง:' : 'Paired with:'} {recipe.pairingFlavor} →
+                        </a>
+                      )}
 
-                {/* Recipe Concept */}
-                <p className="text-[14.5px] text-[#5C5248] leading-relaxed font-normal mb-6">
-                  {recipe.desc}
-                </p>
-              </div>
+                      <p className="text-[14.5px] text-[#5C5248] leading-relaxed mb-6">
+                        {recipe.desc}
+                      </p>
+                    </div>
 
-              {/* Economics Summary */}
-              <div className="pt-4 border-t border-[#2B241E]/6 flex items-center justify-between text-xs">
-                <div>
-                  <span className="text-[#7A6E63]">{isTh ? 'ต้นทุนท็อปปิ้ง:' : 'Topping cost:'} </span>
-                  <strong className="text-[#3B6146] font-bold">{recipe.toppingCost}</strong>
-                </div>
-                <div>
-                  <span className="text-[#7A6E63]">{isTh ? 'ราคาขายแนะนำ:' : 'Suggested retail:'} </span>
-                  <strong className="text-[#2B241E] font-bold">{recipe.suggestedPrice}</strong>
-                </div>
-              </div>
-            </div>
-          ))}
-        </div>
-
-      </section>
-
-      <section className="relative z-10 max-w-[1360px] mx-auto px-6 py-20 lg:px-12 border-t border-[#2B241E]/8" aria-labelledby="home-faq-title">
-        <h2 id="home-faq-title" className="font-['Fraunces'] text-3xl sm:text-4xl md:text-5xl font-semibold tracking-tight text-[#2B241E] mb-8">
-          {isTh ? 'คำถามที่พบบ่อย' : 'Common questions'}
-        </h2>
-        <div className="max-w-[760px]">
-          {(isTh ? HOME_FAQS_TH : HOME_FAQS_EN).map(item => (
-            <div key={item.q} className="border-b border-[#EAE2D5] py-5">
-              <h3 className="font-semibold text-[#2B241E] mb-2">{item.q}</h3>
-              <p className="text-[#5B5048] leading-relaxed">{item.a}</p>
-            </div>
-          ))}
+                    {/* Economics Footer */}
+                    <div className="pt-4 border-t border-[#2B241E]/8 flex items-center justify-between text-xs tabular-nums">
+                      <div>
+                        <span className="text-[#7A6E63]">{isTh ? 'ต้นทุนท็อปปิ้ง ' : 'Topping cost '}</span>
+                        <strong className="text-[#3B6146] font-bold">{recipe.toppingCost}</strong>
+                      </div>
+                      <div>
+                        <span className="text-[#7A6E63]">{isTh ? 'ราคาขายแนะนำ ' : 'Suggested retail '}</span>
+                        <strong className="text-[#2B241E] font-bold">{recipe.suggestedPrice}</strong>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
         </div>
       </section>
 
-      {/* Trust & Certifications Bar (with ROI Calculator) */}
+      {/* Dark Forest-Green Editorial Advantage Band + ROI Calculator + Sample Kit CTA */}
       <TrustBar lang={lang} />
+
+      {/* Collapsible Editorial Accordion FAQ (native <details> keeps all answers in HTML for SEO) */}
+      <section className="relative z-10 max-w-[1360px] mx-auto px-6 py-20 lg:px-12 border-t border-[#2B241E]/8" aria-labelledby="home-faq-title">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16 items-start">
+          <div className="lg:col-span-4">
+            <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.16em] uppercase text-[#3B6146] mb-3">
+              <span className="w-5 h-px bg-[#3B6146]" aria-hidden="true" />
+              <span>FAQ</span>
+            </div>
+            <h2 id="home-faq-title" className="font-['Fraunces'] text-3xl sm:text-4xl font-semibold tracking-tight text-[#2B241E] mb-4">
+              {isTh ? 'คำถามที่พบบ่อย' : 'Common questions'}
+            </h2>
+            <p className="text-sm sm:text-base text-[#5C5248] leading-relaxed mb-5">
+              {isTh
+                ? 'รวมเรื่องที่เจ้าของร้านถามบ่อย ทั้งการเก็บ อายุสินค้า และขั้นต่ำการสั่งซื้อ'
+                : 'Quick answers on storage, shelf life, portions, and wholesale ordering.'}
+            </p>
+            <a
+              href={buildPath({ page: 'FAQ', lang })}
+              onClick={(e) => handleLinkClick(e, () => setPage('FAQ'))}
+              className="text-sm font-semibold text-[#243E2C] underline underline-offset-4 hover:text-[#3B6146]"
+            >
+              {isTh ? 'ดูคำถามทั้งหมด →' : 'View full FAQ →'}
+            </a>
+          </div>
+
+          <div className="lg:col-span-8 divide-y divide-[#2B241E]/10 border-y border-[#2B241E]/10">
+            {(isTh ? HOME_FAQS_TH : HOME_FAQS_EN).map((item, idx) => (
+              <details key={item.q} className="bm-accordion group py-5" open={idx === 0}>
+                <summary className="flex items-center justify-between gap-4 cursor-pointer select-none list-none">
+                  <h3 className="text-base sm:text-lg font-semibold text-[#2B241E] group-hover:text-[#3B6146] transition-colors">
+                    {item.q}
+                  </h3>
+                  <span
+                    className="bm-accordion-plus w-8 h-8 rounded-full bg-[#EFE8DC] text-[#243E2C] flex items-center justify-center shrink-0 text-lg font-medium transition-transform duration-200"
+                    aria-hidden="true"
+                  >
+                    +
+                  </span>
+                </summary>
+                <p className="text-[15px] text-[#5B5048] leading-relaxed mt-3 pr-10">
+                  {item.a}
+                </p>
+              </details>
+            ))}
+          </div>
+        </div>
+      </section>
 
     </div>
   );
 }
-
