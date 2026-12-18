@@ -1,5 +1,131 @@
 export const ARTICLES = [
   {
+    "id": "blue-spirulina-yogurt-smoothie-recipe-cost",
+    "schemaType": "Article",
+    "title": "Blue Spirulina Yogurt Smoothie with Barley Popping Boba (16 oz Café Recipe & Cost)",
+    "titleTh": "สูตรโยเกิร์ตปั่นสไปรูไรน่าสีฟ้า ใส่มุกป๊อปข้าวบาร์เลย์ (แก้ว 16 ออนซ์ + คิดต้นทุน)",
+    "seoTitleTh": "สูตรโยเกิร์ตปั่นสไปรูไรน่าสีฟ้า ทำขายแก้ว 16 ออนซ์ + ต้นทุน",
+    "excerpt": "A 16 oz café recipe for Blue Spirulina Yogurt Smoothie layered with BlessMe Roasted Barley popping boba, including cloud-swirl technique and topping cost per cup.",
+    "excerptTh": "แจกสูตรโยเกิร์ตปั่นสไปรูไรน่าสีฟ้าลายเมฆ แก้ว 16 ออนซ์ คู่มุกป๊อปข้าวบาร์เลย์ พร้อมวิธีปาดแก้วให้สวยและคำนวณต้นทุนท็อปปิ้งต่อแก้ว",
+    "answer": "For a 16 oz Blue Spirulina Yogurt Smoothie, blend plain or Greek yogurt, cold milk, light syrup and blue spirulina powder with ice, swirl extra yogurt along the glass wall, and layer 15 to 20 grams of drained BlessMe Barley Popping Boba (about 4.50 THB for 15g from a 90 THB pack before other expenses).",
+    "answerTh": "สูตรโยเกิร์ตปั่นสไปรูไรน่าสีฟ้าแก้ว 16 ออนซ์ ใช้โยเกิร์ต นมเย็น น้ำเชื่อม ผงสไปรูไรน่าสีฟ้า และน้ำแข็ง ปาดโยเกิร์ตสร้างลายเมฆข้างแก้ว แล้วตักมุกป๊อปข้าวบาร์เลย์สะเด็ดน้ำเชื่อม 15–20 กรัม (ตัก 15 กรัม ต้นทุนท็อปปิ้งประมาณ 4.50 บาทจากแพ็คละ 90 บาท)",
+    "faqs": [
+      { "q": "How much barley popping boba should go into a 16 oz yogurt smoothie?", "a": "Use 15 to 20 grams drained (about 1 to 1.5 tablespoons) per 16 oz cup. Split it between the base of the glass and a small spoonful on top so customers see the golden pearls immediately." },
+      { "q": "What is the topping cost per cup for BlessMe Barley Popping Boba?", "a": "A 500g pack is 90 THB wholesale and holds 300g drained weight. At 15g per serving it yields 20 servings, which is 4.50 THB per cup before shipping, waste and other expenses." },
+      { "q": "How do cafés make blue sky cloud swirls on the glass?", "a": "Before pouring the blue smoothie, dab 1 to 2 teaspoons of thick plain yogurt onto the inside wall of a chilled clear glass with the back of a spoon, then pour the blended blue spirulina mixture slowly down the center." },
+      { "q": "Does Barley Popping Boba contain gluten?", "a": "Yes. BlessMe Barley Popping Boba contains gluten. Shops should label gluten clearly for guests with cereal allergies." }
+    ],
+    "faqsTh": [
+      { "q": "โยเกิร์ตปั่นแก้ว 16 ออนซ์ ใส่มุกป๊อปข้าวบาร์เลย์กี่กรัมกำลังดี?", "a": "ใช้ประมาณ 15–20 กรัมหลังสะเด็ดน้ำเชื่อม (ราว 1–1.5 ช้อนโต๊ะ) แบ่งรองก้นแก้วส่วนหนึ่งและท็อปด้านบนอีกเล็กน้อยให้เห็นเม็ดข้าวบาร์เลย์ชัด" },
+      { "q": "ต้นทุนมุกป๊อปข้าวบาร์เลย์ต่อแก้วเท่าไหร่?", "a": "แพ็ค 500 กรัม ราคาส่ง 90 บาท มีน้ำหนักเนื้อ 300 กรัม ตักแก้วละ 15 กรัมได้ 20 แก้ว ตกต้นทุนเฉพาะท็อปปิ้ง 4.50 บาทต่อแก้ว (ยังไม่รวมค่าส่งและของเสีย)" },
+      { "q": "ทำลายเมฆสีฟ้าสลับขาวข้างแก้วโยเกิร์ตปั่นยังไงไม่ให้ละลายรวมกัน?", "a": "ใช้ช้อนปาดโยเกิร์ตเนื้อข้นสีขาวแปะด้านในแก้วที่แช่เย็นไว้ก่อน 1–2 ช้อนชา แล้วค่อยเทโยเกิร์ตปั่นสไปรูไรน่าสีฟ้าลงตรงกลางช้า ๆ" },
+      { "q": "มุกป๊อปข้าวบาร์เลย์มีกลูเตนไหม?", "a": "มีกลูเตนครับ ร้านที่มีลูกค้าแพ้ธัญพืชควรแจ้งบนเมนูหรือป้ายหน้าร้านให้ชัดเจน" }
+    ],
+    "date": "December 18, 2026",
+    "isoDate": "2026-12-18",
+    "dateTh": "18 ธันวาคม 2569",
+    "publishedDate": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "read": "6 min read",
+    "readTh": "6 นาที",
+    "cat": "Ideas",
+    "catTh": "ไอเดีย",
+    "author": "BlessMe Team",
+    "authorRole": "BlessMe Team",
+    "authorRoleTh": "ทีมงาน BlessMe",
+    "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
+    "cover": "linear-gradient(140deg,#6c9ec2 0%,#3b6146 60%,#243e2c 100%)",
+    "img": "/assets/hero-spirulina-barley.webp",
+    "imgWidth": 864,
+    "imgHeight": 1152,
+    "imgAlt": "โยเกิร์ตปั่นสาหร่ายสไปรูไรน่าสีฟ้าลายเมฆ ใส่มุกป๊อปข้าวบาร์เลย์คั่ว",
+    "imgAltEn": "Blue Spirulina Yogurt Smoothie layered and topped with roasted barley popping boba"
+  },
+  {
+    "id": "tapioca-vs-konjac-vs-popping-boba-cafe-guide",
+    "schemaType": "Article",
+    "title": "Tapioca vs Konjac vs Popping Boba: Cost, Prep Time and Waste Compared for Cafés",
+    "titleTh": "ไข่มุกต้ม vs บุกไข่มุก vs ไข่มุกป๊อป เทียบต้นทุน เวลาเตรียม และของเหลือทิ้งสำหรับร้านน้ำ",
+    "seoTitleTh": "ไข่มุกต้ม vs บุกไข่มุก vs ไข่มุกป๊อป ต่างกันยังไง ร้านควรเลือกแบบไหน",
+    "excerpt": "A practical shop-owner comparison of boiled tapioca pearls, konjac toppings and popping boba across prep time, shelf life, leftover waste and drink pairings.",
+    "excerptTh": "เทียบชัด ๆ ระหว่างไข่มุกต้ม บุกไข่มุก และไข่มุกป๊อป ทั้งเวลาเตรียม ต้นทุนต่อแก้ว การเก็บรักษา และปัญหาของเหลือทิ้งตอนปิดร้าน",
+    "answer": "Boiled tapioca pearls have a low raw material cost per cup but require 45 to 60 minutes of boiling and soaking and harden within hours. Ready-to-scoop konjac toppings and popping boba require zero boiling, store 12 months unopened at room temperature from manufacture, and keep refrigerated at 4°C or below for up to 1 month after opening—cutting leftover waste at closing time.",
+    "answerTh": "ไข่มุกแป้งต้มมีต้นทุนวัตถุดิบต่ำแต่ต้องใช้เวลาต้มและอบ 45–60 นาที และเริ่มแข็งภายในไม่กี่ชั่วโมง ส่วนบุกและไข่มุกป๊อปพร้อมทานไม่ต้องต้ม ก่อนเปิดเก็บที่อุณหภูมิห้องได้ 12 เดือนนับจากวันผลิต และหลังเปิดแช่เย็นไม่เกิน 4°C ได้นานสูงสุด 1 เดือน ช่วยลดปัญหาท็อปปิ้งเหลือทิ้งตอนปิดร้าน",
+    "faqs": [
+      { "q": "What is the main difference between konjac toppings and popping boba?", "a": "Konjac toppings such as Osmanthus Konjac have a firm, bouncy chew throughout the piece. Popping boba has a thin gel skin filled with flavoured liquid that bursts when bitten." },
+      { "q": "Why do cafés add zero-boil toppings alongside tapioca pearls?", "a": "Boiled tapioca requires stove time and must be discarded once it hardens after several hours. Ready-to-scoop toppings let staff serve during quiet hours or rush spikes with zero boiling and minimal closing-time waste." },
+      { "q": "How long do BlessMe popping boba and konjac toppings last?", "a": "Unopened: store at room temperature for 12 months from manufacture. After opening: keep tightly closed and refrigerated at 4°C or below for up to 1 month." },
+      { "q": "How much does a 15g serving of BlessMe topping cost?", "a": "From a 90 THB pack (300g drained), 15g costs 4.50 THB per serving before shipping, tax and waste. Moji Yogurt is 120 THB per pack, or 6.00 THB per 15g serving." }
+    ],
+    "faqsTh": [
+      { "q": "บุกไข่มุกกับไข่มุกป๊อปต่างกันยังไง?", "a": "บุกอย่างบุกหอมหมื่นลี้ให้สัมผัสเคี้ยวหนึบกรุบทั่วทั้งเม็ด ส่วนไข่มุกป๊อปมีเปลือกเจลบางห่อน้ำซอสหรือรสธัญพืชข้างใน กัดแล้วแตกป๊อปในปาก" },
+      { "q": "ทำไมหลายร้านมีท็อปปิ้งไม่ต้องต้มติดบาร์ไว้คู่กับไข่มุกต้ม?", "a": "เพราะไข่มุกต้มต้องเฝ้าหม้อนานและพอทิ้งไว้หลายชั่วโมงจะแข็งเป็นไตต้องเททิ้งตอนปิดร้าน ท็อปปิ้งแบบตักเสิร์ฟทันทีช่วยขายได้ทั้งช่วงเงียบและช่วงคิวแน่นโดยไม่เสียของ" },
+      { "q": "ไข่มุกป๊อปและบุกของเบลสมีเก็บได้นานแค่ไหน?", "a": "ก่อนเปิดเก็บที่อุณหภูมิห้องได้นาน 12 เดือนนับจากวันผลิต หลังเปิดปิดให้สนิทและแช่เย็นที่อุณหภูมิไม่เกิน 4°C เก็บได้นานสูงสุด 1 เดือน" },
+      { "q": "ต้นทุนต่อแก้ว 15 กรัมของท็อปปิ้งเบลสมีอยู่ที่กี่บาท?", "a": "แพ็คละ 90 บาท (เนื้อ 300 กรัม) ตัก 15 กรัมตกแก้วละ 4.50 บาท ส่วนโมจิโยเกิร์ตแพ็คละ 120 บาท ตกแก้วละ 6.00 บาท ยังไม่รวมค่าส่งและค่าใช้จ่ายอื่น" }
+    ],
+    "date": "December 18, 2026",
+    "isoDate": "2026-12-18",
+    "dateTh": "18 ธันวาคม 2569",
+    "publishedDate": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "read": "7 min read",
+    "readTh": "7 นาที",
+    "cat": "Guide",
+    "catTh": "ความรู้",
+    "author": "BlessMe Team",
+    "authorRole": "BlessMe Team",
+    "authorRoleTh": "ทีมงาน BlessMe",
+    "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
+    "cover": "linear-gradient(140deg,#8c6a2e 0%,#3b6146 60%,#1e3526 100%)",
+    "img": "/assets/hero-oat-dirty.webp",
+    "imgWidth": 864,
+    "imgHeight": 1152,
+    "imgAlt": "กาแฟเดอร์ตี้ลาเต้นมโอ๊ตใส่มุกป๊อปข้าวโอ๊ตและช้อนไม้ตักมุก",
+    "imgAltEn": "Chilled dirty oat latte with oat popping boba pearls on a wooden spoon"
+  },
+  {
+    "id": "osmanthus-konjac-topping-guide-cafe-menus",
+    "schemaType": "Article",
+    "title": "What Is Osmanthus Konjac? How Cafés Pair It in Tea, Soda and Desserts",
+    "titleTh": "บุกหอมหมื่นลี้ คืออะไร? ต่างจากบุกทั่วไปยังไง และใส่เมนูไหนเข้ากัน",
+    "seoTitleTh": "บุกหอมหมื่นลี้ คืออะไร? ขายส่ง วิธีใช้ และไอเดียเมนูร้านชา",
+    "excerpt": "A complete café guide to Osmanthus Konjac—why it is a chewy konjac topping (not popping boba), four clear-tea and dessert pairings, pack sizing and storage.",
+    "excerptTh": "รู้จักบุกหอมหมื่นลี้แบบละเอียด ทำไมกลิ่นหอมดอกไม้ถึงเข้ากับชาใสและโซดา พร้อม 4 ไอเดียเมนูร้านชา ต้นทุนต่อแก้ว และวิธีเก็บรักษา",
+    "answer": "Osmanthus Konjac is a chewy, bouncy konjac topping infused with golden osmanthus floral aroma—not liquid-filled popping boba. It stays visually clear and translucent in jasmine tea, yuzu soda, cold-brew oolong and soft serve. BlessMe stocks 500g packs (300g drained) at 90 THB wholesale with no minimum order.",
+    "answerTh": "บุกหอมหมื่นลี้คือท็อปปิ้งบุกเนื้อหนึบกรุบที่มีกลิ่นหอมดอกหอมหมื่นลี้อ่อน ๆ ไม่ใช่มุกป๊อปที่กัดแล้วแตก เหมาะกับชาใสอย่างชามะลิ ชาอู่หลง โซดายูซุ และซอฟต์เสิร์ฟ เบลสมีจำหน่ายแพ็ค 500 กรัม (เนื้อ 300 กรัม) ราคาส่ง 90 บาท ไม่มีขั้นต่ำ",
+    "faqs": [
+      { "q": "Is Osmanthus Konjac popping boba?", "a": "No. Osmanthus Konjac is a konjac topping with a firm, chewy bite—it does not burst like liquid-centre popping boba." },
+      { "q": "Which drinks pair best with Osmanthus Konjac?", "a": "Clear teas and sparkling drinks where its translucent golden look and floral aroma stand out: yuzu jasmine fizz, cold-brew oolong, peach tea, and soft-serve or shaved ice desserts." },
+      { "q": "Is BlessMe Osmanthus Konjac vegan?", "a": "Yes. All BlessMe toppings except Moji Yogurt are vegan. It is packed in syrup and contains sugar; draining the syrup reduces sweetness but does not make it sugar-free." },
+      { "q": "What is the wholesale price and serving yield for Osmanthus Konjac?", "a": "90 THB per 500g pack (300g drained weight). At 15g per cup, one pack yields about 20 servings, or 4.50 THB per serving before shipping and other expenses." }
+    ],
+    "faqsTh": [
+      { "q": "บุกหอมหมื่นลี้ใช่มุกป๊อปไหม?", "a": "ไม่ใช่ครับ บุกหอมหมื่นลี้เป็นท็อปปิ้งบุก เนื้อเคี้ยวหนึบกรุบ ไม่แตกเป็นน้ำเหมือนมุกป๊อป" },
+      { "q": "บุกหอมหมื่นลี้ใส่เครื่องดื่มอะไรเข้ากันที่สุด?", "a": "เข้ากับชาใสและเครื่องดื่มโซดาที่โชว์สีทองใสของเม็ดบุกได้ดี เช่น ชามะลิโซดายูซุ ชาอู่หลงโคลด์บรู ชาพีช รวมถึงโปะซอฟต์เสิร์ฟหรือบิงซู" },
+      { "q": "บุกหอมหมื่นลี้เป็นวีแกนไหม?", "a": "เป็นวีแกนครับ (ท็อปปิ้งเบลสมีทุกรสยกเว้นโมจิโยเกิร์ตเป็นวีแกน) ทั้งนี้บรรจุในน้ำเชื่อมที่มีน้ำตาล สามารถเทน้ำเชื่อมออกเพื่อลดหวานได้แต่ไม่ได้ปราศจากน้ำตาล" },
+      { "q": "บุกหอมหมื่นลี้ราคาส่งเท่าไหร่ และตักได้กี่แก้ว?", "a": "ราคาส่ง 90 บาทต่อแพ็ค 500 กรัม (น้ำหนักเนื้อ 300 กรัม) ตักแก้วละ 15 กรัมได้ประมาณ 20 แก้ว ต้นทุนเฉพาะท็อปปิ้ง 4.50 บาทต่อแก้ว" }
+    ],
+    "date": "December 18, 2026",
+    "isoDate": "2026-12-18",
+    "dateTh": "18 ธันวาคม 2569",
+    "publishedDate": "2026-12-18",
+    "updatedDate": "2026-12-18",
+    "read": "6 min read",
+    "readTh": "6 นาที",
+    "cat": "Products",
+    "catTh": "สินค้า",
+    "author": "BlessMe Team",
+    "authorRole": "BlessMe Team",
+    "authorRoleTh": "ทีมงาน BlessMe",
+    "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
+    "cover": "linear-gradient(140deg,#d8b872 0%,#8c6a2e 60%,#3b6146 100%)",
+    "img": "/assets/recipe-osmanthus-yuzu.webp",
+    "imgWidth": 800,
+    "imgHeight": 600,
+    "imgAlt": "ชาหอมหมื่นลี้โซดายูซุใส่บุกหอมหมื่นลี้สีทองใส",
+    "imgAltEn": "Osmanthus Blossom Yuzu Fizz served with translucent golden osmanthus konjac pearls"
+  },
+  {
     "id": "five-muk-pop-menus-for-milk-tea-shops",
     "schemaType": "Article",
     "title": "5 Popping Boba Menus for Milk Tea Shops",
@@ -39,13 +165,13 @@ export const ARTICLES = [
     "authorRoleTh": "ทีมงาน BlessMe",
     "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
     "cover": "linear-gradient(140deg,#e8a83a 0%,#c47a3a 60%,#5a2a1a 100%)",
-    "img": "/assets/menu-milk-boba.webp",
-    "imgWidth": 1200,
-    "imgHeight": 750,
-    "imgAlt": "ชานมมุกในแก้วพลาสติกใส มีเม็ดสีเข้มก้นแก้ว",
-    "imgAltEn": "Milk tea with dark pearls in a clear plastic cup",
-    "imgCaptionTh": "ชานมมุกในแก้วพลาสติก ภาพตัวอย่าง ไม่ใช่สินค้าเบลสมี",
-    "imgCaption": "Milk tea with pearls in a plastic cup. A sample photo, not a BlessMe product."
+    "img": "/assets/hero-redbean-matcha.webp",
+    "imgWidth": 864,
+    "imgHeight": 1152,
+    "imgAlt": "มัทฉะลาเต้เย็นใส่มุกป๊อปถั่วแดงสีทับทิมและช้อนไม้ตักมุก",
+    "imgAltEn": "Iced matcha latte layered with ruby-red adzuki red bean popping boba",
+    "imgCaptionTh": "มัทฉะลาเต้เย็นคู่มุกป๊อปถั่วแดง ตัวอย่างการจัดเสิร์ฟสำหรับร้านชานมและคาเฟ่",
+    "imgCaption": "Iced matcha latte paired with red bean popping boba — serving concept for cafés and milk tea shops."
   },
   {
     "id": "what-is-popping-boba-khai-muk-pop",
@@ -105,8 +231,10 @@ export const ARTICLES = [
     "authorRoleTh": "ทีมงาน BlessMe",
     "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
     "cover": "linear-gradient(140deg,#e08aa0 0%,#b45a72 60%,#5a2436 100%)",
-    "img": "/assets/boba-drink-wholesale.jpg",
-    "imgAlt": "เมนูไข่มุกป๊อป (มุกป๊อป) สำหรับคาเฟ่"
+    "img": "/assets/recipe-moji-matcha.webp",
+    "imgWidth": 800,
+    "imgHeight": 600,
+    "imgAlt": "มัทฉะสตรอว์เบอร์รีเลเยอร์ใส่มุกป๊อปโมจิโยเกิร์ตสำหรับเมนูคาเฟ่"
   },
   {
     "id": "popping-boba-wholesale-profit-margins",
@@ -198,8 +326,10 @@ export const ARTICLES = [
     "authorRoleTh": "ทีมงาน BlessMe",
     "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
     "cover": "linear-gradient(140deg,#7fae8f 0%,#4e7c59 60%,#2b3a2e 100%)",
-    "img": "https://images.unsplash.com/photo-1488477181946-6428a0291777?w=1080&q=80",
-    "imgAlt": "Fresh fruit and creamy yogurt smoothie with floating popping boba pearls"
+    "img": "/assets/hero-spirulina-barley.webp",
+    "imgWidth": 864,
+    "imgHeight": 1152,
+    "imgAlt": "โยเกิร์ตสมูทตี้สไปรูไรน่าสีฟ้าใส่มุกป๊อปข้าวบาร์เลย์"
   },
   {
     "id": "best-milk-tea-popping-boba-pairing-guide",
@@ -221,8 +351,10 @@ export const ARTICLES = [
     "authorRoleTh": "ทีมงาน BlessMe",
     "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
     "cover": "linear-gradient(140deg,#f6dfae 0%,#e8a83a 60%,#b9831f 100%)",
-    "img": "https://images.unsplash.com/photo-1507133750040-4a8f57021571?w=1080&q=80",
-    "imgAlt": "Fresh glass of rich milk tea topped with colorful, glossy popping boba"
+    "img": "/assets/hero-oat-dirty.webp",
+    "imgWidth": 864,
+    "imgHeight": 1152,
+    "imgAlt": "ลาเต้เย็นและชานมใส่มุกป๊อปข้าวโอ๊ตสีขาวมุก"
   },
   {
     "id": "popping-boba-greek-yogurt-healthy-pairing",
@@ -291,8 +423,10 @@ export const ARTICLES = [
     "authorRoleTh": "ทีมงาน BlessMe",
     "authorBio": "BlessMe team sharing product information, serving ideas and wholesale ordering guidance.",
     "cover": "linear-gradient(140deg,#d08a3a 0%,#e0b04a 100%)",
-    "img": "/assets/boba-drink-wholesale.jpg",
-    "imgAlt": "Hand holding a boba drink — popping boba wholesale pricing guide for Thai café and smoothie bar operators"
+    "img": "/assets/hero-chestnut-tea.webp",
+    "imgWidth": 864,
+    "imgHeight": 1152,
+    "imgAlt": "ชาพีชอู่หลงเย็นใส่มุกป๊อปแห้ว สำหรับคู่มือราคาส่งท็อปปิ้งคาเฟ่"
   },
   {
     "id": "barley-popping-boba-thailand",
