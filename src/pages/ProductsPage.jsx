@@ -77,30 +77,24 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
 
           {/* Left Column: Editorial Copy & Clean Actions */}
           <div className="lg:col-span-6 flex flex-col items-start text-left">
-            <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.14em] uppercase text-[#3B6146] mb-5">
+            <div className="inline-flex items-center gap-2.5 text-xs font-semibold tracking-[0.12em] uppercase text-[#3B6146] mb-5">
               <span className="w-6 h-px bg-[#3B6146]" aria-hidden="true" />
-              <span>{isTh ? 'ขายส่งท็อปปิ้งเครื่องดื่ม · สต็อกพร้อมส่งกรุงเทพฯ' : 'Specialty Beverage Toppings · Bangkok Stock'}</span>
+              <span>{isTh ? t.heroEyebrow : 'Specialty Beverage Toppings · Bangkok Stock'}</span>
             </div>
 
             {/* Headline is visible in prerendered HTML. Preserve exact Thai SEO keywords. */}
-            <h1 className="font-['Fraunces'] text-4xl sm:text-5xl lg:text-[3.4rem] xl:text-[3.75rem] font-semibold leading-[1.15] tracking-[-0.025em] text-[#2B241E] mb-6 text-balance">
+            <h1 className="font-['Fraunces'] text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-[3.65rem] font-semibold leading-[1.16] tracking-[-0.025em] text-[#2B241E] mb-5 text-balance">
               {t.heroTitle[0]}
               <span className={`text-[#3B6146] whitespace-nowrap ${isTh ? 'font-semibold' : 'italic font-normal'}`}>{t.heroTitle[1]}</span>
               {t.heroTitle[2]}
             </h1>
 
-            <p className="text-base sm:text-lg text-[#5C5248] leading-relaxed max-w-[52ch] mb-3">
+            <p className="text-base sm:text-[17px] text-[#5C5248] leading-relaxed max-w-[52ch] mb-8">
               {isTh ? t.heroAlias : t.heroSub}
             </p>
 
-            {isTh && (
-              <p className="text-base sm:text-lg font-medium text-[#243E2C] mb-8">
-                {t.heroSub}
-              </p>
-            )}
-
             {/* Compact Hairline Economics Strip */}
-            <div className={`grid grid-cols-3 gap-4 sm:gap-6 w-full max-w-[520px] py-5 border-y border-[#2B241E]/12 mb-8 ${!isTh ? 'mt-4' : ''}`}>
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 w-full max-w-[520px] py-5 border-y border-[#2B241E]/12 mb-8">
               <div>
                 <div className="font-['Fraunces'] text-xl sm:text-2xl font-semibold text-[#243E2C] tabular-nums">~4.50฿</div>
                 <div className="text-xs text-[#6E6257] mt-0.5">{isTh ? 'ต้นทุน / แก้ว' : 'Cost / serving'}</div>
