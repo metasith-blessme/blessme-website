@@ -6,12 +6,12 @@ import { CUSTOMERS } from '../constants/customers';
 import { SHOPEE_URL } from '../lib/analytics';
 import { buildPath, handleLinkClick } from '../lib/routing';
 import ProductCard from '../components/ProductCard';
+import HeroCarousel from '../components/HeroCarousel';
 import TrustBar from '../components/TrustBar';
 
 export default function ProductsPage({ onOpen, setPage, lang }) {
   const t = T[lang];
   const isTh = lang === 'th';
-  const barleyProduct = PRODUCTS.find((p) => p.id === 'barley') || PRODUCTS[0];
 
   const signatureRecipes = [
     {
@@ -82,11 +82,24 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
               <span>{isTh ? t.heroEyebrow : 'Specialty Beverage Toppings · Bangkok Stock'}</span>
             </div>
 
-            {/* Headline is visible in prerendered HTML. Preserve exact Thai SEO keywords. */}
-            <h1 className="font-['Fraunces'] text-4xl sm:text-5xl lg:text-[3.35rem] xl:text-[3.65rem] font-semibold leading-[1.16] tracking-[-0.025em] text-[#2B241E] mb-5 text-balance">
-              {t.heroTitle[0]}
-              <span className={`text-[#3B6146] whitespace-nowrap ${isTh ? 'font-semibold' : 'italic font-normal'}`}>{t.heroTitle[1]}</span>
-              {t.heroTitle[2]}
+            {/* Headline is visible in prerendered HTML. Preserve exact Thai SEO keywords & prevent mid-word breaks. */}
+            <h1 className="font-['Fraunces'] text-4xl sm:text-5xl lg:text-[3.25rem] xl:text-[3.6rem] font-semibold leading-[1.18] tracking-[-0.025em] text-[#2B241E] mb-5">
+              {isTh ? (
+                <>
+                  <span className="whitespace-nowrap">
+                    {t.heroTitle[0]}
+                    <span className="text-[#3B6146]">{t.heroTitle[1]}</span>
+                  </span>{' '}
+                  <span className="inline-block">อัปเกรดเมนูธรรมดา</span>{' '}
+                  <span className="inline-block">บวกกำไรเพิ่มได้ทุกแก้ว</span>
+                </>
+              ) : (
+                <>
+                  {t.heroTitle[0]}
+                  <span className="text-[#3B6146] italic font-normal whitespace-nowrap">{t.heroTitle[1]}</span>
+                  {t.heroTitle[2]}
+                </>
+              )}
             </h1>
 
             <p className="text-base sm:text-[17px] text-[#5C5248] leading-relaxed max-w-[52ch] mb-8">
@@ -146,59 +159,8 @@ export default function ProductsPage({ onOpen, setPage, lang }) {
             </a>
           </div>
 
-          {/* Right Column: Appetizing Roasted Barley Popping Boba Editorial Photograph */}
-          <div className="lg:col-span-6 relative">
-            <div className="rounded-[28px] overflow-hidden border border-[#2B241E]/10 shadow-[0_28px_70px_rgba(43,36,30,0.12)] bg-white">
-              <div className="relative bg-[#EDE4D5] aspect-[4/4.3] sm:aspect-[4/4.4] max-h-[540px] w-full overflow-hidden">
-                <img
-                  src="/assets/hero-spirulina-barley.webp"
-                  alt={isTh ? 'โยเกิร์ตปั่นสาหร่ายสไปรูไรน่าสีฟ้า ใส่มุกป๊อปข้าวบาร์เลย์คั่วและช้อนไม้ตักมุก' : 'Blue Spirulina Yogurt Smoothie layered and topped with golden roasted barley popping boba and wooden tasting spoon'}
-                  width="864"
-                  height="1152"
-                  loading="eager"
-                  decoding="async"
-                  fetchpriority="high"
-                  className="w-full h-full object-cover object-[50%_68%]"
-                />
-              </div>
-
-              {/* Clean Docked Signature Barley Bar (zero overlap over the wooden spoon & pearls) */}
-              <a
-                href={buildPath({ page: 'Products', productId: barleyProduct.id, lang })}
-                onClick={(e) => handleLinkClick(e, () => onOpen(barleyProduct))}
-                className="group p-4 sm:px-5 sm:py-4 bg-white hover:bg-[#FAF6EF] border-t border-[#2B241E]/8 flex items-center gap-3.5 sm:gap-4 transition-colors"
-              >
-                <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-xl overflow-hidden shrink-0 border border-[#2B241E]/10 bg-[#EDE4D5]">
-                  <picture>
-                    <source srcSet="/assets/products/barley-360.webp" type="image/webp" />
-                    <img
-                      src="/assets/products/barley.png"
-                      alt={isTh ? 'ซองมุกป๊อปข้าวบาร์เลย์ เบลสมี 500 กรัม' : 'BlessMe Barley Popping Boba 500g pack'}
-                      width="360"
-                      height="360"
-                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
-                    />
-                  </picture>
-                </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#3B6146]">
-                    {isTh ? 'Signature · ขายดีอันดับ 1' : 'Signature · Best Seller'}
-                  </div>
-                  <div className="text-sm sm:text-base font-semibold text-[#2B241E] truncate">
-                    {isTh ? 'มุกป๊อปข้าวบาร์เลย์ (Barley)' : 'Roasted Barley Popping Boba'}
-                  </div>
-                  <div className="text-xs text-[#5C5248] truncate">
-                    {isTh ? 'หอมข้าวคั่ว กัดแตกป๊อป · ฿90 / แพ็ค 500g' : 'Toasty nutty aroma · ฿90 / 500g pack'}
-                  </div>
-                </div>
-                <div className="w-9 h-9 rounded-full bg-[#243E2C] text-[#FAF6EF] flex items-center justify-center shrink-0 group-hover:bg-[#3B6146] transition-colors">
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden="true">
-                    <path d="M5 12h14M12 5l7 7-7 7" />
-                  </svg>
-                </div>
-              </a>
-            </div>
-          </div>
+          {/* Right Column: Interactive 6-Flavor Editorial Showcase Carousel */}
+          <HeroCarousel lang={lang} onOpen={onOpen} />
 
         </div>
       </section>

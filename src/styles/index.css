@@ -792,6 +792,13 @@ body{
 }
 
 /* ---- Editorial Homepage Accordion FAQ (keeps answers in DOM for SEO) ---- */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
 .bm-accordion summary {
   list-style: none;
 }
