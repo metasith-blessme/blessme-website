@@ -32,6 +32,26 @@ assert.deepEqual(
   { status: 301, location: 'https://blessmethailand.com/' },
 );
 
+assert.deepEqual(
+  canonicalRedirect({
+    requestUrl: 'https://www.blessmethailand.com/',
+    scheme: 'https',
+    assetStatus: 200,
+    assetLocation: null,
+  }),
+  { status: 301, location: 'https://blessmethailand.com/' },
+);
+
+assert.deepEqual(
+  canonicalRedirect({
+    requestUrl: 'https://www.blessmethailand.com/products/barley?utm=1',
+    scheme: 'https',
+    assetStatus: 301,
+    assetLocation: '/products/barley/?utm=1',
+  }),
+  { status: 301, location: 'https://blessmethailand.com/products/barley/?utm=1' },
+);
+
 assert.equal(
   canonicalRedirect({
     requestUrl: 'http://127.0.0.1:8787/products/oat',

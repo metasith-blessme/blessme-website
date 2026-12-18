@@ -21,23 +21,25 @@ export function visitorScheme(request) {
 // A _redirects rule for /index.html loops: that file is what `/` serves.
 export function canonicalRedirect({ requestUrl, scheme, assetStatus, assetLocation }) {
   const url = new URL(requestUrl);
-  const needsHttps = PRODUCTION_HOSTS.has(hostName(url)) && scheme === 'http';
+  const host = hostName(url);
+  const isWww = host === 'www.blessmethailand.com';
+  const needsCanonical = (PRODUCTION_HOSTS.has(host) && scheme === 'http') || isWww;
   if (url.pathname === '/index.html') {
     const location = new URL('/', url);
     location.search = url.search;
-    if (needsHttps) {
+    if (needsCanonical) {
       location.protocol = 'https:';
       location.hostname = CANONICAL_HOST;
     }
     return { status: 301, location: location.toString() };
   }
-  if (needsHttps && assetLocation) {
+  if (needsCanonical && assetLocation) {
     const location = new URL(assetLocation, requestUrl);
     location.protocol = 'https:';
     location.hostname = CANONICAL_HOST;
     return { status: assetStatus === 308 ? 308 : 301, location: location.toString() };
   }
-  if (needsHttps && assetStatus === 200) {
+  if (needsCanonical && (assetStatus === 200 || isWww)) {
     url.protocol = 'https:';
     url.hostname = CANONICAL_HOST;
     return { status: 301, location: url.toString() };
